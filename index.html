@@ -1,0 +1,1570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Selling Now — ADIN Trend Radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]) { min-height: 2.25rem; }
+  :root{
+    --bg:#0b0e13; --panel:#12161f; --panel2:#171c28; --line:#232b3b;
+    --ink:#eef1f6; --muted:#9aa6b8; --faint:#6b7688;
+    --money:#f5b544; --hot:#ff5d47; --rising:#38bdf8; --cool:#a78bfa; --good:#34d399;
+    --chip:#1b2231; --shadow:0 10px 30px rgba(0,0,0,.35);
+    --radius:16px;
+  }
+  /* Dark by request — this is a private radar, kept dark and premium in both system modes. */
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  .wrap{max-width:none;margin:0;padding:0;width:100%}
+  h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.12;margin:0}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  a{color:var(--rising)}
+  /* ---------- hero ---------- */
+  .hero{padding:34px 0 8px}
+  .live-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--good);box-shadow:0 0 0 5px color-mix(in srgb,var(--good) 18%,transparent)}
+  .snap{font-size:13px;color:var(--muted)}
+  .snap b{color:var(--ink)}
+  h1{font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:-.02em}
+  h1 .accent{color:var(--money)}
+  .lede{font-size:clamp(16px,2.4vw,19px);color:var(--muted);max-width:720px;margin:14px 0 0}
+  .lede b{color:var(--ink)}
+  .idea{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:20px;max-width:820px}
+  .idea p{margin:0;font-size:15px}
+  .idea p + p{margin-top:8px;color:var(--muted)}
+  .private-badge{font:700 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--money);
+    border:1px solid color-mix(in srgb,var(--money) 50%,transparent);border-radius:999px;padding:6px 12px}
+  .plan{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;max-width:820px}
+  .plan div{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .plan h3{font-size:15px;margin-bottom:5px}
+  .plan p{font-size:13.5px;color:var(--muted);margin:0}
+  .plan .tagp{font:700 11px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+  @media (max-width:600px){ .plan{grid-template-columns:1fr} }
+  .idea .big{font-size:17px}
+  .idea .big b{color:var(--money)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .stat .n{font-family:"IBM Plex Mono",monospace;font-size:clamp(20px,3vw,28px);font-weight:600}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:2px}
+  /* ---------- controls ---------- */
+  .controls{position:static;padding:14px 0 10px;margin-top:26px;border-bottom:1px solid var(--line)}
+  .ctl-label{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:8px 0 6px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 16px;
+    font:600 14px Inter,sans-serif;cursor:pointer;min-height:2.25rem}
+  .pill[aria-pressed="true"]{background:var(--money);border-color:var(--money);color:#191104}
+  .pill:focus-visible,select:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--rising);outline-offset:2px}
+  .ctl-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+  select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:500 14px Inter,sans-serif;width:100%}
+  .result-count{font-size:13.5px;color:var(--muted);margin-top:10px}
+  /* ---------- sections ---------- */
+  section{margin-top:38px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  h2{font-size:clamp(22px,3.4vw,30px);font-weight:800;letter-spacing:-.01em}
+  .sec-sub{color:var(--muted);font-size:15px;max-width:760px;margin:0 0 16px}
+  /* ---------- chart ---------- */
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .chart-scroll{overflow:visible}
+  #chartBox svg{display:block;width:100%;height:auto}
+  svg text{font-family:"IBM Plex Mono",monospace}
+  .chart-note{font-size:13px;color:var(--muted);margin-top:10px}
+  /* ---------- product cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .p-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px}
+  .p-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .rank{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--faint)}
+  .verdict{font:700 11.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .v-hot{background:color-mix(in srgb,var(--hot) 16%,transparent);color:var(--hot)}
+  .v-rising{background:color-mix(in srgb,var(--rising) 16%,transparent);color:var(--rising)}
+  .v-cooling{background:color-mix(in srgb,var(--cool) 18%,transparent);color:var(--cool)}
+  .v-avoid{background:color-mix(in srgb,var(--hot) 10%,transparent);color:var(--hot);border:1px dashed var(--hot)}
+  .p-card h3{font-size:18px;font-weight:800}
+  .cat{font-size:13px;color:var(--muted)}
+  .price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .price{font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:600}
+  .regions{font-size:12px;color:var(--faint)}
+  .signal{font-size:14px;background:var(--panel2);border-radius:10px;padding:9px 11px}
+  .signal b{color:var(--good)}
+  .earn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .earn div{background:color-mix(in srgb,var(--money) 8%,transparent);border:1px solid color-mix(in srgb,var(--money) 30%,transparent);border-radius:10px;padding:9px 11px}
+  .earn .v{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;color:var(--money)}
+  .earn .k{font-size:11.5px;color:var(--muted)}
+  .why{font-size:14px;color:var(--muted);margin:0}
+  .why b{color:var(--ink)}
+  .src{font-size:12.5px;color:var(--faint);margin-top:auto}
+  .src a{color:var(--faint);text-decoration:underline}
+  .empty{display:none;text-align:center;color:var(--muted);padding:34px 10px;border:1px dashed var(--line);border-radius:var(--radius)}
+  /* ---------- tables ---------- */
+  .tbl-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+  th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  td.rate{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--money);white-space:nowrap}
+  .prog p{font-size:14.5px;color:var(--muted);margin:6px 0 0}
+  .prog h3{font-size:17px}
+  .prog + .prog{margin-top:18px}
+  /* ---------- calculator ---------- */
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  .field input[type="number"],.field input[type="text"],.field textarea{width:100%;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;color:var(--ink);padding:9px 11px;font:500 15px Inter,sans-serif}
+  input[type="range"]{width:100%;accent-color:var(--money);min-height:2.25rem}
+  .calc-out{display:flex;flex-direction:column;gap:10px;justify-content:center}
+  .calc-big{font-family:"IBM Plex Mono",monospace;font-size:clamp(30px,5vw,44px);font-weight:600;color:var(--money);line-height:1}
+  .calc-line{font-size:14.5px;color:var(--muted)}
+  .calc-line b{color:var(--ink)}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .preset{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:7px 13px;font:600 13px Inter,sans-serif;cursor:pointer}
+  /* ---------- predictions ---------- */
+  .pred-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .pred{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .pred .tag{display:inline-block;font:700 11px Inter,sans-serif;letter-spacing:.07em;color:var(--rising);
+    border:1px solid color-mix(in srgb,var(--rising) 45%,transparent);border-radius:999px;padding:4px 9px;margin-bottom:10px}
+  .pred h3{font-size:17px;margin-bottom:6px}
+  .pred p{font-size:14px;color:var(--muted);margin:0}
+  .pred p b{color:var(--ink)}
+  /* ---------- outreach ---------- */
+  .brand-list{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .brand{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;font-size:14px;text-align:left;color:var(--ink);cursor:pointer}
+  .brand b{display:block;font-size:15px}
+  .brand span{color:var(--muted);font-size:12.5px}
+  .brand[aria-pressed="true"]{border-color:var(--money);background:color-mix(in srgb,var(--money) 10%,transparent)}
+  textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--ink);
+    padding:11px;font:400 14px/1.55 Inter,sans-serif;min-height:230px;resize:vertical}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .btn{border-radius:10px;padding:10px 18px;font:700 14.5px Inter,sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+  .btn.primary{background:var(--money);border-color:var(--money);color:#191104}
+  .copied{font-size:13.5px;color:var(--good);align-self:center}
+  .steps{counter-reset:step;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .steps li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 46px;position:relative;font-size:14.5px}
+  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:13px;top:11px;width:24px;height:24px;border-radius:50%;
+    background:var(--money);color:#191104;font:700 13px/24px Inter,sans-serif;text-align:center}
+  .steps li b{color:var(--ink)} .steps li{color:var(--muted)}
+  /* ---------- honesty / sources ---------- */
+  .honest{border:1px solid color-mix(in srgb,var(--rising) 40%,transparent);background:color-mix(in srgb,var(--rising) 6%,transparent);border-radius:var(--radius);padding:16px 18px}
+  .honest h3{font-size:16px;margin-bottom:6px}
+  .honest p{font-size:14.5px;color:var(--muted);margin:0}
+  .honest p + p{margin-top:8px}
+  .sources{font-size:13.5px;color:var(--muted)}
+  .sources li{margin-bottom:7px}
+  .citybox{border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:7px}
+  .citybox .row{font-size:13.5px;color:var(--muted)} .citybox .row b{color:var(--ink)}
+  .citybox .lbl{font:700 10.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);display:block}
+  .honest-city{border:1px solid color-mix(in srgb,var(--money) 45%,transparent);background:color-mix(in srgb,var(--money) 7%,transparent);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted)}
+  .honest-city b{color:var(--ink)}
+  .timeline{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .timeline div{background:var(--panel2);border-radius:10px;padding:8px 10px;font-size:12.5px;color:var(--muted)}
+  .timeline .th{font:700 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:3px}
+  .timeline .pred{color:var(--rising)}
+  @media(max-width:600px){.timeline{grid-template-columns:1fr}}
+  /* ---------- geography explorer (Phase 1) ---------- */
+  .truth-banner{border:2px solid var(--money);background:color-mix(in srgb,var(--money) 10%,transparent);border-radius:var(--radius);padding:16px 18px;font-size:16.5px;line-height:1.5}
+  .truth-banner b{color:var(--money)}
+  .geo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .geo-country{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 14px;text-align:left;color:var(--ink);cursor:pointer;font-family:Inter,sans-serif;width:100%}
+  .geo-country[aria-pressed="true"]{border-color:var(--money);background:color-mix(in srgb,var(--money) 9%,var(--panel))}
+  .geo-country .gname{font-size:16px;font-weight:800;display:block}
+  .geo-country .gcities{font-size:12.5px;color:var(--muted);display:block;margin-top:2px}
+  .qbadge{font:700 10.5px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .q-good{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+  .q-thin{background:color-mix(in srgb,var(--money) 16%,transparent);color:var(--money)}
+  .q-none{background:color-mix(in srgb,var(--hot) 12%,transparent);color:#ff9a8a}
+  .tier-lbl{font:700 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .geo-detail{margin-top:14px}
+  .city-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .city-chip{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 13.5px Inter,sans-serif;cursor:pointer}
+  .city-chip[aria-pressed="true"]{background:var(--rising);border-color:var(--rising);color:#0b1622}
+  .hotgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .hotgrid div{background:var(--panel2);border-radius:10px;padding:11px 12px;font-size:13.5px;color:var(--muted)}
+  .hotgrid b{color:var(--ink);display:block;margin-bottom:3px;font-size:13px}
+  .sig-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+  .sig-list li{background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--muted)}
+  .sig-list li b{color:var(--ink)}
+  .heat{border-collapse:collapse;width:100%;font-size:12.5px}
+  .heat th,.heat td{border:1px solid var(--line);padding:8px 6px;text-align:center}
+  .heat th{font-size:11px;text-transform:none;letter-spacing:0;color:var(--muted)}
+  .heat td:first-child,.heat th:first-child{text-align:left;font-weight:600;color:var(--ink)}
+  .h-strong{background:color-mix(in srgb,var(--hot) 38%,var(--panel));color:var(--ink)}
+  .h-mid{background:color-mix(in srgb,var(--money) 26%,var(--panel));color:var(--ink)}
+  .h-weak{background:color-mix(in srgb,var(--rising) 16%,var(--panel));color:var(--muted)}
+  .h-none{background:#1a1f2b;color:var(--faint)}
+  .api-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:900px){.geo-grid{grid-template-columns:repeat(2,1fr)}.hotgrid{grid-template-columns:1fr}.api-grid{grid-template-columns:1fr}}
+  @media(max-width:600px){.geo-grid{grid-template-columns:1fr}}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+  @media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} .pred-grid{grid-template-columns:1fr} .stats{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:600px){
+    .grid{grid-template-columns:1fr} .tbl-wrap{grid-template-columns:1fr} .calc{grid-template-columns:1fr} .ctl-grid{grid-template-columns:1fr}
+    .controls{position:static}
+  }
+  
+  /* ---------- easy product cards (see, choose, click) ---------- */
+  .grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  @media (max-width:760px){ .grid{grid-template-columns:1fr} }
+  .p-card{padding:20px;gap:12px}
+  .brandline{font-size:14px;color:var(--muted)}
+  .brandline b{color:var(--ink);font-size:15px}
+  .brandline .generic{color:var(--money);font-weight:600}
+  .usefor{background:color-mix(in srgb,var(--rising) 9%,transparent);border:1px solid color-mix(in srgb,var(--rising) 35%,transparent);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.5}
+  .usefor .ul{font:700 11px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--rising);display:block;margin-bottom:3px}
+  .tapbtn{width:100%;border:0;border-radius:12px;padding:15px 16px;background:var(--money);color:#191104;font:800 16px Inter,sans-serif;cursor:pointer;min-height:3.25rem}
+  .tapbtn[aria-expanded="true"]{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+  .p-detail{display:none;border-top:1px dashed var(--line);padding-top:12px}
+  .p-card.open .p-detail{display:block}
+  .boostbadge{font:800 13px Inter,sans-serif;padding:9px 13px;border-radius:10px;display:block;text-align:center}
+  .b-yes{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good);border:1px solid color-mix(in srgb,var(--good) 45%,transparent)}
+  .b-no{background:color-mix(in srgb,var(--hot) 13%,transparent);color:#ff9a8a;border:1px solid color-mix(in srgb,var(--hot) 40%,transparent)}
+  .b-notyet{background:color-mix(in srgb,var(--money) 13%,transparent);color:var(--money);border:1px solid color-mix(in srgb,var(--money) 45%,transparent)}
+  .boostbox{border-radius:12px;padding:13px 15px;font-size:14.5px;color:var(--muted)}
+  .boostbox b{color:var(--ink)}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+  /* ================= LIVING APP SHELL ================= */
+  .wrap{max-width:none;margin:0;padding:0;width:100%}
+  /* ONE PAGE, ONE SCROLL — nothing is fixed, nothing is sticky, no inner
+     scroll area. The old sidebar is now a slim top bar that is part of the
+     page flow: it scrolls away with everything else, and the content below
+     it uses the FULL width of the screen on PC and on mobile. */
+  .app{display:block}
+  .sidebar{position:static;width:100%;height:auto;overflow:visible;background:#0a0d14;border-bottom:1px solid var(--line);padding:16px 22px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 22px}
+  .sidebar > div:first-child{flex:0 1 230px}
+  .sidebar .snav{flex:1 1 auto}
+  .sidebar .side-card{flex:1 1 250px;max-width:430px}
+  .side-label{font:700 11px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+  .side-title{font-family:Archivo,sans-serif;font-size:21px;font-weight:900;line-height:1.15}
+  .side-title span{color:var(--money)}
+  .snav{display:flex;flex-wrap:wrap;gap:6px}
+  .navbtn{display:flex;align-items:center;gap:11px;width:auto;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:11px 12px;color:var(--muted);cursor:pointer;font:600 15px Inter,sans-serif;transition:background .18s,border-color .18s,color .18s,transform .18s}
+  .navbtn svg{flex:none}
+  .navbtn small{display:block;font:500 11.5px Inter,sans-serif;color:var(--faint)}
+  .navbtn:hover{color:var(--ink);background:var(--panel);transform:translateX(2px)}
+  .navbtn[aria-pressed="true"]{background:color-mix(in srgb,var(--money) 12%,var(--panel));border-color:color-mix(in srgb,var(--money) 45%,transparent);color:var(--ink)}
+  .navbtn[aria-pressed="true"] small{color:var(--muted)}
+  .side-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:13px;color:var(--muted)}
+  .side-card b{color:var(--ink)}
+  .side-cities{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .side-cities span{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;color:var(--ink);background:var(--panel2)}
+  .maincol{min-width:0;margin:0;width:100%;max-width:none;padding:0 28px 64px}
+  .cmd-head{padding:22px 0 4px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .cmd-head h1{font-size:clamp(28px,4vw,42px)}
+  .cmd-sub{color:var(--muted);font-size:15px;margin:8px 0 0;max-width:640px}
+  .cmd-sub b{color:var(--ink)}
+  .live-pill{display:flex;align-items:center;gap:9px;border:1px solid color-mix(in srgb,var(--good) 40%,transparent);background:color-mix(in srgb,var(--good) 7%,transparent);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--muted);white-space:nowrap}
+  .live-pill b{color:var(--ink)}
+  .pulse{position:relative;width:10px;height:10px;border-radius:50%;background:var(--good);flex:none}
+  .pulse::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--good);opacity:.55;animation:pulseRing 1.8s ease-out infinite}
+  @keyframes pulseRing{0%{transform:scale(.55);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+  .topbar{position:static;background:transparent;border-bottom:1px solid var(--line);padding:12px 0 10px;margin-top:12px}
+  .topbar-row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+  .searchbox{flex:1 1 230px;max-width:380px}
+  .searchbox input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:10px 16px;font:500 14.5px Inter,sans-serif;min-height:2.6rem}
+  .searchbox input::placeholder{color:var(--faint)}
+  .ticker{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:12px;background:#0a0d14;overflow:hidden;margin-top:14px}
+  .ticker-label{flex:none;font:800 11px Inter,sans-serif;letter-spacing:.08em;color:#191104;background:var(--money);padding:10px 12px;align-self:stretch;display:flex;align-items:center}
+  .ticker-viewport{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+  .ticker-track{display:inline-flex;gap:44px;white-space:nowrap;padding:9px 0;font:500 13px "IBM Plex Mono",monospace;color:var(--muted);animation:tickMove 55s linear infinite;will-change:transform}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker-track b{color:var(--ink)} .ticker-track .up{color:var(--good)} .ticker-track .down{color:#ff9a8a}
+  @keyframes tickMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .view{display:none}
+  .view.active{display:block;animation:viewIn .32s ease both}
+  @keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .view section:first-child{margin-top:20px}
+  /* KPI strip */
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px}
+  .kpi{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:13px 14px;transition:transform .18s,border-color .18s}
+  .kpi:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--money) 45%,transparent)}
+  .kpi .kn{font-family:"IBM Plex Mono",monospace;font-size:clamp(19px,2.4vw,26px);font-weight:600;color:var(--ink)}
+  .kpi .kn.gold{color:var(--money)}
+  .kpi .kl{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+  /* priority lanes */
+  .lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;align-items:start}
+  .lane{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 12px 10px;border-top:4px solid var(--line)}
+  .lane.hot{border-top-color:var(--hot)} .lane.rising{border-top-color:var(--rising)} .lane.cooling{border-top-color:var(--cool)} .lane.avoid{border-top-color:#5b2330}
+  .lane-head{display:flex;justify-content:space-between;align-items:center;padding:0 4px 10px}
+  .lane-head h3{font-size:16px}
+  .lane-count{font:600 12px "IBM Plex Mono",monospace;color:var(--faint)}
+  .lane-row{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid transparent;border-radius:12px;padding:10px 11px;margin-bottom:8px;color:var(--ink);cursor:pointer;font-family:Inter,sans-serif;transition:transform .16s,border-color .16s,box-shadow .16s}
+  .lane-row:hover,.lane-row:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb,var(--money) 50%,transparent);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .lr-top{display:flex;align-items:center;gap:8px}
+  .lr-rank{font:700 12px "IBM Plex Mono",monospace;background:#0a0d14;border:1px solid var(--line);border-radius:8px;padding:2px 7px;color:var(--money);flex:none}
+  .lr-name{font-weight:700;font-size:14px;line-height:1.25;flex:1}
+  .move{font-size:13px;flex:none} .move.up{color:var(--good)} .move.down{color:#ff9a8a} .move.flat{color:var(--faint)}
+  .lr-meta{font-size:12px;color:var(--muted);margin-top:4px}
+  .lr-nums{display:flex;gap:12px;font:600 12.5px "IBM Plex Mono",monospace;margin-top:6px}
+  .lr-nums .pay{color:var(--money)}
+  .scorebar{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:10.5px;color:var(--faint)}
+  .scorebar .track{flex:1;height:5px;border-radius:99px;background:#0a0d14;overflow:hidden}
+  .scorebar .fill{height:100%;border-radius:99px;width:0;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+  .in .scorebar .fill{width:var(--w)}
+  .lane-empty{font-size:13px;color:var(--faint);padding:8px 4px}
+  /* circles + charts */
+  .viz-grid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:12px;margin-top:14px;align-items:start}
+  .charts-grid{align-items:start}
+  .viz{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;transition:border-color .18s}
+  .viz:hover{border-color:color-mix(in srgb,var(--rising) 35%,transparent)}
+  .viz h3{font-size:15.5px;margin-bottom:2px}
+  .viz .vsub{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+  .donut-wrap{max-width:210px;margin:4px auto 0}
+  /* Donuts/gauges: full circle always visible — the SVG keeps its 1:1 aspect
+     ratio and no card may clip it. (The old sticky filter bar slid over the
+     scrolling page and sliced circles in half at its bottom edge; the bar is
+     static now, and these rules make clipping impossible regardless.) */
+  .donut-wrap svg,#donutBox svg{display:block;width:100%;height:auto;aspect-ratio:1/1}
+  .gauge svg{display:block}
+  .viz,.card{overflow:visible}
+  .viz svg{max-width:100%}
+  .gauge-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .gauge{text-align:center}
+  .gauge .gl{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .gauge-arc{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1)}
+  .top-pick{text-align:center;font-size:13.5px;color:var(--muted);margin-top:8px}
+  .top-pick b{color:var(--ink)}
+  .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .bar-row{display:grid;grid-template-columns:118px 1fr 64px;gap:9px;align-items:center;margin-top:9px;font-size:12.5px}
+  .bar-row .bl{color:var(--muted);line-height:1.25}
+  .bar-row .bt{height:16px;background:#0a0d14;border-radius:6px;overflow:hidden}
+  .bar-row .bf{height:100%;border-radius:6px;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .in .bar-row .bf{width:var(--w)}
+  .bar-row .bv{font:600 12.5px "IBM Plex Mono",monospace;text-align:right}
+  /* heatmap */
+  .heat-grid{display:grid;grid-template-columns:92px repeat(5,1fr);gap:5px;margin-top:10px}
+  .heat-h{font:700 11px Inter,sans-serif;color:var(--faint);text-align:center;padding:6px 2px}
+  .heat-city{font:600 12.5px Inter,sans-serif;color:var(--ink);display:flex;align-items:center;padding:0 4px}
+  .heat-cell{position:relative;border:1px solid var(--line);border-radius:9px;padding:9px 2px;font:600 11.5px Inter,sans-serif;text-align:center;color:var(--ink);cursor:help;transition:transform .15s,box-shadow .15s;width:100%}
+  .heat-cell:hover,.heat-cell:focus-visible{transform:scale(1.05);box-shadow:0 6px 16px rgba(0,0,0,.4);z-index:3}
+  .heat-cell[data-tip]:hover::after,.heat-cell[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:190px;background:#05070b;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:400 12px/1.45 Inter,sans-serif;color:var(--muted);text-align:left;z-index:40;pointer-events:none;box-shadow:var(--shadow)}
+  .dash-h{font-size:14px;font-weight:800;margin:22px 0 4px}
+  .dash-sub{font-size:13.5px;color:var(--muted);margin:0}
+  .card,.p-card,.pred,.geo-country{transition:transform .18s,border-color .18s,box-shadow .18s}
+  .card:hover{border-color:color-mix(in srgb,var(--money) 30%,transparent)}
+  .p-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+  .p-card.open .p-detail{display:block;animation:viewIn .3s ease both}
+  .geo-country:hover{transform:translateY(-2px)}
+  @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.lanes{grid-template-columns:repeat(2,1fr)}.viz-grid{grid-template-columns:1fr}.charts-grid{grid-template-columns:1fr}}
+  @media(max-width:860px){
+    .app{display:block}
+    .sidebar{position:static;width:100%;height:auto;flex-direction:column;align-items:stretch;padding:14px}
+    .sidebar > div:first-child,.sidebar .snav,.sidebar .side-card{flex:none;max-width:none}
+    .snav{display:flex;flex-wrap:wrap;overflow:visible;gap:6px;padding-bottom:4px}
+    .navbtn{flex:none;width:auto}
+    .navbtn small{display:none}
+    .side-card.hide-m{display:none}
+    .maincol{padding:0 14px 48px}
+    .heat-grid{grid-template-columns:64px repeat(5,1fr)}
+    .heat-cell{font-size:10px;padding:7px 1px}
+    .heat-cell[data-tip]:hover::after{width:150px}
+  }
+  @media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.lanes{grid-template-columns:1fr}.bar-row{grid-template-columns:96px 1fr 56px}
+    .heat{font-size:11px}.heat th,.heat td{padding:6px 3px;word-break:break-word}}
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{animation:none;white-space:normal;display:block}
+    .pulse::after{animation:none}
+    .view.active{animation:none}
+    .bar-row .bf,.scorebar .fill,.gauge-arc{transition:none}
+    .lane-row:hover,.p-card:hover,.kpi:hover{transform:none}
+  }
+
+  /* ================= SMALL-PHONE COMPACT MODE =================
+     The header + filters are part of the page flow and scroll away like
+     everything else — nothing is fixed or sticky anywhere. On a small
+     phone they also shrink hard, so the first screen is mostly DATA,
+     not controls: the brand row is one slim line, the nav is one row of
+     small chips, the snapshot note card is hidden (the same words sit in
+     the live pill under the headline), and the filter chips are small.
+     Heavy motion (ticker loop, pulsing ring, view fade) is switched off
+     on small screens so scrolling stays fast on a small phone. */
+  button,.pill,.navbtn,.lane-row,.heat-cell,.geo-country,.city-chip,.brand,.preset,select,input{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  /* Belt and braces, all widths: the header and filter bar are normal
+     page flow — explicitly static, never fixed, never sticky. */
+  .sidebar,.topbar,.controls,.ticker{position:static !important;top:auto !important;bottom:auto !important}
+  @media (max-width:640px){
+    body{font-size:15px}
+    .maincol{padding:0 12px 40px}
+    /* slim brand + nav bar */
+    .sidebar{padding:9px 12px;gap:6px 12px}
+    .side-label{display:none}
+    .side-title{font-size:16px}
+    .sidebar > div:first-child p:nth-of-type(3){display:none}
+    .sidebar .side-card{display:none}
+    .snav{gap:5px;padding-bottom:0}
+    .navbtn{padding:6px 8px;font-size:12.5px;gap:6px;border-radius:10px}
+    .navbtn svg{display:none}
+    .navbtn:hover{transform:none}
+    /* compact headline row — intro clamped to two lines so data comes sooner */
+    .cmd-head{padding:12px 0 2px;gap:8px}
+    .cmd-head h1{font-size:23px}
+    .cmd-sub{font-size:13px;margin-top:5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .live-pill{font-size:11.5px;padding:5px 10px;gap:7px}
+    /* compact filter bar — small chip rows, scrolls away with the page.
+       The little labels above each control are hidden on phones (the
+       chips and placeholder say it all); screen-reader names stay. */
+    .topbar{margin-top:6px;padding:7px 0 6px}
+    .topbar-row{gap:8px 12px}
+    .topbar .ctl-label{display:none}
+    .searchbox{flex:1 1 100%;max-width:none}
+    .searchbox input{padding:8px 13px;font-size:13.5px;min-height:2.3rem}
+    .pills{gap:6px}
+    .pill{padding:5px 10px;font-size:12.5px;min-height:2rem}
+    select{padding:7px 9px;font-size:13.5px}
+    .result-count{font-size:12.5px;margin-top:7px}
+    /* quiet ticker: no loop animation on small screens */
+    .ticker{margin-top:10px}
+    .ticker-label{padding:8px 9px;font-size:10px}
+    .ticker-track{animation:none;font-size:12px;padding:7px 0}
+    .pulse::after{animation:none;display:none}
+    .view.active{animation:none}
+    /* tighter dashboard */
+    .kpis{gap:8px;margin-top:12px}
+    .kpi{padding:10px 11px;border-radius:12px}
+    .kpi .kn{font-size:19px}
+    .kpi .kl{font-size:11px}
+    .dash-h{font-size:13.5px;margin:16px 0 3px}
+    .dash-sub{font-size:12.5px}
+    .lanes{margin-top:10px;gap:10px}
+    .lane{padding:10px 9px 6px;border-radius:13px}
+    .lane-row:hover{transform:none;box-shadow:none}
+    .viz-grid,.charts-grid{margin-top:10px;gap:10px}
+    .viz{padding:12px;border-radius:13px}
+    .viz h3{font-size:14.5px}
+    .donut-wrap{max-width:168px}
+    .gauge svg{width:100px;height:100px}
+    section{margin-top:26px}
+    .p-card{padding:14px}
+    .card{padding:14px}
+    .bar-row{grid-template-columns:92px 1fr 52px;gap:7px}
+  }
+  @media (max-width:480px){
+    /* Smallest phones: the intro line goes (the full idea lives in the
+       Method view) so the first screen is headline, filters, then data. */
+    .cmd-sub{display:none}
+    .cmd-head{padding-top:9px}
+    .live-pill{margin-top:2px}
+  }
+  @media (max-width:400px){
+    .pill{padding:5px 10px;font-size:12.5px}
+    .navbtn{font-size:12.5px;padding:6px 8px}
+    .cmd-head h1{font-size:21px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="app">
+  <aside class="sidebar">
+    <div>
+      <p class="side-label">Private radar · For Zain only</p>
+      <p class="side-title">ADIN <span>Trend Radar</span></p>
+      <p style="font-size:13px;color:var(--muted);margin:6px 0 0">See what sells. Pick one. Earn a small piece of every sale.</p>
+    </div>
+    <nav class="snav" aria-label="Radar views">
+      <button class="navbtn" type="button" data-view="radar" aria-pressed="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Radar<small>Hot now · charts · scores</small></span></button>
+      <button class="navbtn" type="button" data-view="cities" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span>Cities<small>Countries · cities · heat</small></span></button>
+      <button class="navbtn" type="button" data-view="products" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span>Products<small>Tap a card · full detail</small></span></button>
+      <button class="navbtn" type="button" data-view="money" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15.5 9.2c-.6-1-1.9-1.5-3.5-1.5-2 0-3.4 1-3.4 2.4 0 3.3 7 1.7 7 4.4 0 1.4-1.5 2.4-3.6 2.4-1.7 0-3-.6-3.6-1.6"/></svg><span>Money<small>Calculators · boost math</small></span></button>
+      <button class="navbtn" type="button" data-view="companies" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><span>Companies<small>Rates · email a brand</small></span></button>
+      <button class="navbtn" type="button" data-view="method" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Method<small>How it works · sources</small></span></button>
+    </nav>
+    <div class="side-card">
+      <b>Snapshot — not live sales.</b><br>Data as of <b>Friday, 11 Dec 2026</b>. Signals checked 3–11 Dec 2026. Stores never publish live city sales — every number here names its source.
+    </div>
+    <div class="side-card hide-m">
+      <b>Your watchlist cities</b>
+      <div class="side-cities"><span>New York</span><span>Los Angeles</span><span>London</span><span>Toronto</span><span>Sydney</span><span>Dubai</span></div>
+      <p style="margin:8px 0 0">Big, rich, English-shopping cities. A $10–$40 product is small money there — small pay × many sales is the whole game.</p>
+    </div>
+  </aside>
+  <div class="maincol">
+    <div class="cmd-head">
+      <div>
+        <h1>What is <span style="color:var(--money)">selling now</span>?</h1>
+        <p class="cmd-sub">Small products, <b>$1–$300</b>. You do not stock them — you <b>share a link</b> and the shop pays you a piece of every sale. Hottest first, weakest last. Tap anything to open it.</p>
+      </div>
+      <div class="live-pill"><span class="pulse" aria-hidden="true"></span><span><b>Snapshot</b> · Data as of 11 Dec 2026 · Not live sales</span></div>
+    </div>
+    <div class="topbar" role="region" aria-label="Search and filters">
+      <div class="topbar-row">
+        <div class="searchbox">
+          <p class="ctl-label"><label for="searchInput">Search products</label></p>
+          <input type="search" id="searchInput" placeholder="Try: lip mask, earbuds, camera…" autocomplete="off" />
+        </div>
+        <div>
+          <p class="ctl-label" id="lbl-window">Time window</p>
+          <div class="pills" role="group" aria-labelledby="lbl-window" id="windowPills">
+            <button class="pill" data-window="24h" aria-pressed="false">24 hours</button>
+            <button class="pill" data-window="5d" aria-pressed="false">5 days</button>
+            <button class="pill" data-window="10d" aria-pressed="false">10 days</button>
+            <button class="pill" data-window="30d" aria-pressed="true">30 days</button>
+            <button class="pill" data-window="all" aria-pressed="false">All</button>
+          </div>
+        </div>
+        <div>
+          <p class="ctl-label" id="lbl-region">Market</p>
+          <div class="pills" role="group" aria-labelledby="lbl-region" id="regionPills">
+            <button class="pill" data-region="all" aria-pressed="true">US + UK + EU</button>
+            <button class="pill" data-region="US" aria-pressed="false">US</button>
+            <button class="pill" data-region="UK" aria-pressed="false">UK</button>
+            <button class="pill" data-region="EU" aria-pressed="false">EU</button>
+          </div>
+        </div>
+        <div style="min-width:190px">
+          <p class="ctl-label"><label for="sortSel">Sort products by</label></p>
+          <select id="sortSel">
+            <option value="earn" selected>Pay per 100 sales — highest first</option>
+            <option value="volume">Buying volume — highest first</option>
+            <option value="persale">Pay per single sale — highest first</option>
+            <option value="priceAsc">Price — lowest first</option>
+          </select>
+        </div>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+    </div>
+    <div class="ticker" aria-label="Top movers ticker"><span class="ticker-label">TOP MOVERS</span><div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div></div>
+
+    <div class="view active" id="view-radar">
+      <div class="kpis" id="kpiStrip"></div>
+      <h2 class="dash-h">Priority board — most important first</h2>
+      <p class="dash-sub">Ranked inside each lane by <b style="color:var(--ink)">Priority = Trend Score × Money Score</b>. Trend Score (0–100) is our reading of the source signal — verdict + signal strength. Money Score is pure maths: your pay per sale ÷ $2.88 (the best pay here) × 100. Arrows show the signal direction from the source — <b style="color:var(--ink)">not</b> a measured rank history; we have no daily history yet (that is Phase 2). Tap any product to open its full card in Products.</p>
+      <div class="lanes" id="priorityBoard"></div>
+      <div class="viz-grid">
+        <div class="viz"><h3>Signals by market — circle</h3><p class="vsub">Share of tracked signal links in this view. Not market share, not sales share.</p><div class="donut-wrap" id="dashMarketDonut"></div><p class="vsub" id="dashMarketLegend" style="text-align:center;margin-top:6px"></p></div>
+        <div class="viz"><h3>#1 priority product — gauges</h3><p class="vsub">The top-ranked product in this view, scored two ways.</p><div id="gaugeBox"></div></div>
+        <div class="viz"><h3>Products by type — circle</h3><p class="vsub">How this view splits by product type. Counts products, not sales.</p><div class="donut-wrap" id="dashCatDonut"></div><p class="vsub" id="dashCatLegend" style="text-align:center;margin-top:6px"></p></div>
+      </div>
+      <div class="charts-grid">
+        <div class="viz"><h3>How much are people buying?</h3><p class="vsub">Estimated units / month — research-tool estimates (AMZScout / Accio, Nov 2026), US national. Products with no published volume are never guessed, so they are not here.</p><div id="dashVolumeChart"></div></div>
+        <div class="viz"><h3>What you earn per 100 sales</h3><p class="vsub">Pure maths: price × commission % × 100. A calculation, not a promise anyone will buy.</p><div id="dashEarnChart"></div></div>
+      </div>
+      <div class="viz" style="margin-top:12px"><h3>City × type heat — where the fit is strong</h3><p class="vsub">Our analysis of signal + season fit per city and type — <b style="color:var(--ink)">never a sales number</b>. Grey = no data, shown honestly. Hover or tap a cell to read why.</p><div id="dashHeat"></div></div>
+      <div data-slot="chart"></div>
+    </div>
+    <div class="view" id="view-cities"><div data-slot="cities"></div></div>
+    <div class="view" id="view-products"><div data-slot="products"></div></div>
+    <div class="view" id="view-money"><div data-slot="money"></div></div>
+    <div class="view" id="view-companies"><div data-slot="companies"></div></div>
+    <div class="view" id="view-method"><div data-slot="method"></div></div>
+
+
+  <section aria-labelledby="chartH">
+    <div class="sec-head"><h2 id="chartH">How much are people buying?</h2></div>
+    <p class="sec-sub">Estimated units sold per month on Amazon US / eBay US for the products below that publish a volume figure. Estimates come from research tools — stores never publish exact sales. The source and date sit under every product card.</p>
+    <div class="card">
+      <div class="chart-scroll" id="chartBox"></div>
+      <p class="chart-note">Units per month, estimated. Sources: AMZScout Amazon US estimates, Nov 2026 (baby kit, drawers, ricer, cushion, bands, kettlebell) and Accio eBay US data, Nov 2026 (TAGRY earbuds). Products without a published volume figure are not in this chart — they are never guessed.</p>
+    </div>
+  </section>
+
+
+  <section aria-labelledby="cityH">
+    <div class="sec-head"><h2 id="cityH">City &amp; Country view — where is it hot, and why?</h2></div>
+    <p class="sec-sub">You asked: which product is most hot in which city, in which country, and why? Read this the honest way below — then every product card under it carries the same view: country, suggested boost cities (analysis, not measured city data), why we suggest them, good for you, not good, buyer feedback, past → now → next.</p>
+    <div class="honest-city"><b>Honest rule — city lists on this page are suggestions, not measurements.</b> No shop publishes sales by city, and we did <b>not</b> run a measured city ranking for any product on this page. So every “Suggested boost cities” list is <b>my analysis</b> — my reading of season, weather, city size and shopping culture — <b>not measured city data and not city sales</b>. Do not read it as “this city bought the most.” <b>National sales signals stay national:</b> “40,000+ bought last month” and “est. 31,764 / month” are US-wide Amazon signals — we never split them into fake city sales. To check real search interest yourself, every product card has a <b>“Check live on Google Trends”</b> link for that exact product term — it opens Google Trends today, where regional interest is a share of searches in a place, not a count and not sales. Google's own guide: <a href="https://support.google.com/trends/answer/4355212?hl=en-gb" target="_blank" rel="noopener">Google Trends — Explore results by region</a>.</div>
+    
+    <div class="card" style="margin-bottom:14px;border-color:color-mix(in srgb,var(--money) 45%,transparent)">
+      <h3 style="font-size:18px;margin-bottom:6px">Your city watchlist — chosen for you</h3>
+      <p style="font-size:14.5px;color:var(--muted);margin:0 0 12px">You said: <b style="color:var(--ink)">Muse chooses the cities.</b> Here is the choice, and the simple reason. These six cities sit in <b style="color:var(--ink)">big, rich economies</b>, buyers there <b style="color:var(--ink)">speak English</b> (so your posts need no translation), and <b style="color:var(--ink)">online shopping is strong</b> — people there buy from a phone link every day. A $10–$40 product is small money there. That is exactly where a small commission, many times, becomes real money for you.</p>
+      <div class="timeline">
+        <div><span class="th">🇺🇸 United States</span><b style="color:var(--ink)">New York</b> — biggest US shopping city, cold winter, huge gift and beauty demand.<br><b style="color:var(--ink)">Los Angeles</b> — warm, creative, social-video city; K-beauty and photo trends start here.</div>
+        <div><span class="th">🇬🇧 UK · 🇨🇦 Canada</span><b style="color:var(--ink)">London</b> — rich, English-speaking, same winter season as New York.<br><b style="color:var(--ink)">Toronto</b> — Canada's biggest city, very cold winters, strong online shopping.</div>
+        <div><span class="th">🇦🇺 Australia · 🇦🇪 UAE</span><b style="color:var(--ink)">Sydney</b> — rich, English-speaking; note: December is <i>summer</i> there, so sell summer things, not winter things.<br><b style="color:var(--ink)">Dubai</b> — rich hub, English is widely used for shopping, very high spending per buyer.</div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Every “Suggested boost cities” line and every “Boost target” on the cards below uses <b style="color:var(--ink)">only these six cities</b> — as suggestions from analysis, not as a measured ranking. Later promotion step (separate from this radar): Facebook first, a little Instagram — when you boost, you pick one of these cities/countries and the platform shows your post to people there. Followers do not matter for that; the city choice does.</p>
+    </div>
+    <div class="tbl-wrap" style="margin-top:14px">
+      <div class="card"><h3 style="font-size:17px;margin-bottom:8px">Country + suggested city focus — analysis, not measured city sales</h3>
+        <table><thead><tr><th>Place</th><th>Suggested products to try there (analysis)</th><th>Why — simple reason</th></tr></thead><tbody>
+        <tr><td><b>Watchlist — New York, Toronto, London</b> (cold cities)</td><td>Laneige lip mask, Medicube masks, heated/cozy home</td><td>Cold + dry winter air hurts lips and skin. A market report says lip-care use per person is <b>30–50% higher</b> in cold/dry states (Colorado, Utah, Minnesota, Northeast) than in warm humid places. <span style="color:var(--faint)">Source: IndexBox US lip care report.</span></td></tr>
+        <tr><td><b>Watchlist — Los Angeles, New York, London, Dubai</b></td><td>Camp Snap camera, K-beauty</td><td>Big creative and social-video cities. <b>Analysis:</b> nostalgia photos and K-beauty film well there — that is where the TikTok gift wave started (FinTreat, Dec 2026).</td></tr>
+        <tr><td><b>Watchlist — London, Toronto</b></td><td>Laneige, Medicube, heated throws</td><td>Same winter, same gift season. December guides note the US and UK are buying the same cozy and beauty finds. <span style="color:var(--faint)">Source: December Amazon finds round-up.</span></td></tr>
+        <tr><td><b>Watchlist — Sydney, Dubai</b></td><td>K-beauty, home organisation, summer picks (Sydney)</td><td>Laneige is the most-searched lip-care product in <b>6 of 7 countries</b> tracked Sep–Nov 2026 (France is the exception for #1, but still strong). <span style="color:var(--faint)">Source: K-duck K-beauty search study.</span></td></tr>
+        </tbody></table>
+        <p style="font-size:12.5px;color:var(--faint);margin:10px 0 0">City focus above is our analysis from national signals, season and the sources above — it is not a measured city ranking and not where a counted number of boxes were sold. It is a suggestion for where to aim a later boost. Use the per-product “Check live on Google Trends” link on each card to see today's real search interest yourself.</p>
+      </div>
+      <div class="card"><h3 style="font-size:17px;margin-bottom:8px">How to read Past → Now → Next on every card</h3>
+        <div class="prog"><h3>Past</h3><p>What the signal looked like before — e.g. November monthly estimates (AMZScout / Accio). This is your history line.</p></div>
+        <div class="prog"><h3>Now</h3><p>What is happening in your chosen window — 24 hours, 5 days, 10 days or 30 days. Fast windows use daily lists (Amazon Movers &amp; Shakers, TikTok trends, 3–8 Dec reports).</p></div>
+        <div class="prog"><h3>Next — Prediction</h3><p>Always labelled <b>Prediction</b>. It is our analysis of season + signal, never a fact and never a promise. Example: lip care peaks in winter — the cold/dry evidence behind that is the IndexBox and AMA sources in the Sources list below (state-level and seasonal evidence, not city sales).</p></div>
+        <div class="prog"><h3>Boost target (later step)</h3><p>Every card ends with a <b>Boost target</b> note: the city/country to choose <i>when</i> you boost later. Followers do not matter for this — when you boost, <b>you choose the city and country</b>, and the platform shows it to people there. Boosting itself is a separate later step; the math check stays below the radar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="geoH">
+    <div class="sec-head"><h2 id="geoH">Geography Explorer — click a country, then click a city</h2></div>
+    <p class="sec-sub">This is Phase 1 of the big version you asked for. Simple steps: <b style="color:var(--ink)">1. Click a country.</b> It opens. <b style="color:var(--ink)">2. Click a city inside it.</b> The panel shows you what we really know for that city — and what we do not know. No fake city sales, ever.</p>
+    <div class="truth-banner"><b>The truth, in one line:</b> City = what people <b>search for</b>. Country = what people <b>buy</b> (rank / badge). <b>Nobody outside the retailer knows city sales.</b> Any website that shows you exact city sales for Amazon products is guessing or inventing. We never do that here.</div>
+
+    <div style="margin-top:16px">
+      <p class="ctl-label" id="lbl-geoWindow">Time window for the country signals below</p>
+      <div class="pills" role="group" aria-labelledby="lbl-geoWindow" id="geoWindowPills">
+        <button class="pill" data-gwindow="24h" aria-pressed="false">Last 24 hours</button>
+        <button class="pill" data-gwindow="5d" aria-pressed="false">Last 5 days</button>
+        <button class="pill" data-gwindow="10d" aria-pressed="false">Last 10 days</button>
+        <button class="pill" data-gwindow="30d" aria-pressed="true">Last 30 days</button>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0"><b style="color:var(--ink)">Honest note on history:</b> our own observed history starts when daily snapshots start — that is <b style="color:var(--ink)">Phase 2</b>, not yet running. This page is one snapshot (11 Dec 2026). For “past” before today we use the dated sources on each product card (for example AMZScout November 2026 estimates). We do not pretend we watched these products every day last month — Phase 2 is what will build that real day-by-day history.</p>
+    </div>
+
+    <p class="ctl-label" style="margin-top:18px">Tier 1 — Best data · big rich markets we track first</p>
+    <div class="geo-grid" id="geoTier1"></div>
+    <p class="ctl-label" style="margin-top:18px">Tier 2 — Rich, worth watching · thinner country data</p>
+    <div class="geo-grid" id="geoTier2"></div>
+    <p class="ctl-label" style="margin-top:18px">Tier 3 — Data-thin · honest gaps, watchlist only</p>
+    <div class="geo-grid" id="geoTier3"></div>
+
+    <div id="geoDetail" class="geo-detail" aria-live="polite"></div>
+
+    <div class="tbl-wrap" style="margin-top:18px">
+      <div class="card">
+        <h3 style="font-size:17px;margin-bottom:4px">Circle chart — share of tracked signals in our watchlist</h3>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 10px">This is <b style="color:var(--ink)">not market share</b> and not sales share. It counts our own 13 products: how many have a signal covering each market. US 13 of 13 products · UK 11 · EU 9 · total signal links 33.</p>
+        <div id="donutBox" style="max-width:300px;margin:0 auto"></div>
+        <p style="font-size:12.5px;color:var(--faint);margin:8px 0 0;text-align:center">US 39% · UK 33% · EU 27% — of <i>our watchlist signals</i> only. Counted from the product data on this page, 11 Dec 2026.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:17px;margin-bottom:4px">Sparklines — only where a real series exists</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin:0 0 10px">We only draw a line when a source gave us a real change over time. In this snapshot, only <b style="color:var(--ink)">one</b> product has that:</p>
+        <p style="font-size:14px;margin:0 0 4px"><b>Baby shampoo &amp; body wash — interest down 13% in 3 months</b> (NextBig, 6 Dec 2026)</p>
+        <svg viewBox="0 0 260 56" width="100%" style="display:block;max-width:340px" role="img" aria-label="Sparkline showing interest falling about 13 percent over three months"><polyline points="8,14 70,20 132,28 194,36 252,42" fill="none" stroke="var(--cool)" stroke-width="2.5"/><text x="8" y="54" font-size="10" fill="var(--faint)">Sep 2026 · 100</text><text x="196" y="54" font-size="10" fill="var(--faint)">Dec · 87 (−13%)</text></svg>
+        <p style="font-size:12.5px;color:var(--faint);margin:6px 0 0">Line shows the direction and the −13% start/end from the tracker. It is not daily data — the tracker published the 3-month change, not a daily series. Every other product: <b>no time series in this snapshot</b>, so no line is drawn. Phase 2 daily snapshots will grow real sparklines day by day.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 style="font-size:17px;margin-bottom:4px">Heat grid — city × category (analysis strength, not sales)</h3>
+      <p style="font-size:13.5px;color:var(--muted);margin:0 0 12px">Each cell is <b style="color:var(--ink)">our analysis</b> of how strong the signal + season fit is for that city and category — the same analysis behind the “Suggested boost cities” lines. <b style="color:var(--ink)">Grey = no data</b>: we have no signal to judge it, so we show grey instead of a colour. It is never a sales number.</p>
+      <div>
+      <table class="heat" aria-label="City by category analysis grid">
+        <thead><tr><th>City</th><th>Beauty</th><th>Kitchen</th><th>Home</th><th>Fitness</th><th>Tech &amp; gifts</th></tr></thead>
+        <tbody>
+          <tr><td>New York</td><td class="h-strong">Strong</td><td class="h-strong">Strong</td><td class="h-mid">Medium</td><td class="h-mid">Medium</td><td class="h-strong">Strong</td></tr>
+          <tr><td>Los Angeles</td><td class="h-strong">Strong</td><td class="h-mid">Medium</td><td class="h-strong">Strong</td><td class="h-strong">Strong</td><td class="h-strong">Strong</td></tr>
+          <tr><td>London</td><td class="h-strong">Strong</td><td class="h-strong">Strong</td><td class="h-mid">Medium</td><td class="h-mid">Medium</td><td class="h-mid">Medium</td></tr>
+          <tr><td>Toronto</td><td class="h-strong">Strong</td><td class="h-mid">Medium</td><td class="h-mid">Medium</td><td class="h-weak">Weak</td><td class="h-mid">Medium</td></tr>
+          <tr><td>Sydney</td><td class="h-mid">Medium</td><td class="h-weak">Weak</td><td class="h-strong">Strong</td><td class="h-mid">Medium — summer</td><td class="h-mid">Medium</td></tr>
+          <tr><td>Dubai</td><td class="h-strong">Strong</td><td class="h-none">No data</td><td class="h-weak">Weak</td><td class="h-none">No data</td><td class="h-mid">Medium</td></tr>
+          <tr><td>Berlin</td><td class="h-mid">Medium</td><td class="h-mid">Medium</td><td class="h-mid">Medium</td><td class="h-weak">Weak</td><td class="h-weak">Weak</td></tr>
+          <tr><td>Luxembourg City</td><td class="h-none">No data</td><td class="h-none">No data</td><td class="h-none">No data</td><td class="h-none">No data</td><td class="h-none">No data</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p style="font-size:12.5px;color:var(--faint);margin:10px 0 0">Why Luxembourg City is all grey: it is very rich, but almost no city-level product data exists for it anywhere public — see its country panel above. Grey is the honest answer.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="simH">
+    <div class="sec-head"><h2 id="simH">Similar websites we studied — and what we copied</h2></div>
+    <p class="sec-sub">You asked us to look at real tracking websites first: their circles, charts and statistics models. Here is what each one <b>really</b> tracks — and the one idea we took from each as a model. We copied the <i>methods</i>, never their numbers.</p>
+    <div class="card">
+      <table><thead><tr><th>Website</th><th>What it really tracks</th><th>What we copied as a model</th></tr></thead><tbody>
+      <tr><td><a href="https://trends.google.com/" target="_blank" rel="noopener"><b>Google Trends</b></a></td><td>Search interest (0–100 relative scale), by country and region. Not sales, not counts.</td><td>Our city layer: search-interest links per product term, labelled as search interest.</td></tr>
+      <tr><td><a href="https://www.amazon.com/gp/movers-and-shakers" target="_blank" rel="noopener"><b>Amazon Movers &amp; Shakers</b></a></td><td>Biggest 24-hour gains in Amazon sales <i>rank</i> (not units sold).</td><td>Our 24-hour window idea: fast rank movement = “hot now” signal.</td></tr>
+      <tr><td><a href="https://www.ebay.com/help/selling/seller-tools/product-research?id=4846" target="_blank" rel="noopener"><b>eBay Product Research</b></a></td><td>Real sold listings on eBay (last 90 days) for sellers — sold counts and prices inside eBay.</td><td>Our country layer style: sold-volume signals with source + date, marketplace by marketplace.</td></tr>
+      <tr><td><a href="https://ads.tiktok.com/business/creativecenter" target="_blank" rel="noopener"><b>TikTok Creative Center</b></a></td><td>Trending hashtags, songs, videos and top product categories on TikTok, by region.</td><td>Our “going on” summaries: what is rising on social video right now.</td></tr>
+      <tr><td><a href="https://www.fastmoss.com/" target="_blank" rel="noopener"><b>FastMoss / EchoTik</b></a></td><td>TikTok Shop product rankings — these are third-party <b>estimates</b>, not TikTok's official sales.</td><td>A warning label habit: third-party numbers always say “estimate” on our page.</td></tr>
+      <tr><td><a href="https://explodingtopics.com/" target="_blank" rel="noopener"><b>Exploding Topics</b></a></td><td>Search-growth curves for topics over months/years; flags topics before they peak.</td><td>Our Past → Now → Next pattern and “Rising” verdict.</td></tr>
+      <tr><td><a href="https://trends.pinterest.com/" target="_blank" rel="noopener"><b>Pinterest Trends</b></a></td><td>What people search and save on Pinterest, by country — strong for gifts, home and beauty seasons.</td><td>Season planning: gift and home ideas rise weeks before people buy.</td></tr>
+      <tr><td><a href="https://www.facebook.com/ads/library" target="_blank" rel="noopener"><b>Meta Ad Library</b></a></td><td>Every live ad on Facebook/Instagram — who is advertising what, and where (EU/UK targeting detail).</td><td>Our boost research: check if brands already pay to push a product before you do.</td></tr>
+      <tr><td><a href="https://keepa.com/" target="_blank" rel="noopener"><b>Keepa</b></a></td><td>Amazon price and sales-rank history charts, product by product, over years.</td><td>The Phase 2 model: save a snapshot every day so real history charts can grow.</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <section aria-labelledby="apiH">
+    <div class="sec-head"><h2 id="apiH">Free APIs we will use — the honest plan</h2></div>
+    <p class="sec-sub">You asked about free APIs from other websites. These are the real free routes. None of them gives city-level Amazon sales — because that data does not exist outside Amazon. They give search interest, listings, sold items and ads — which is exactly what this radar is built on.</p>
+    <div class="api-grid">
+      <div class="card"><h3 style="font-size:16px;margin-bottom:5px">Search &amp; trend signals</h3>
+        <p style="font-size:14px;color:var(--muted);margin:0 0 8px"><b style="color:var(--ink)">Pinterest Trends</b> — public trends pages by country; good for gift/home/beauty seasons.</p>
+        <p style="font-size:14px;color:var(--muted);margin:0 0 8px"><b style="color:var(--ink)">SerpApi — Google Trends (free tier)</b> — pulls Trends search interest by country/region in a clean format, small free monthly allowance. Search interest only, never sales.</p>
+        <p style="font-size:14px;color:var(--muted);margin:0 0 8px"><b style="color:var(--ink)">Google Trends API (alpha)</b> — Google's official API is in limited alpha; the step is to apply and wait for access. Until then, the live Trends links on every card are the check.</p>
+        <p style="font-size:14px;color:var(--muted);margin:0"><b style="color:var(--ink)">YouTube Data API (free quota)</b> — search counts and view signals for product review/haul videos; shows demand before it becomes sales.</p>
+      </div>
+      <div class="card"><h3 style="font-size:16px;margin-bottom:5px">Shop &amp; affiliate signals</h3>
+        <p style="font-size:14px;color:var(--muted);margin:0 0 8px"><b style="color:var(--ink)">eBay Browse API (free)</b> — live eBay listings and prices by marketplace (US, UK, DE…).</p>
+        <p style="font-size:14px;color:var(--muted);margin:0 0 8px"><b style="color:var(--ink)">Etsy API (free)</b> — listings and shop data for handmade/gift products.</p>
+        <p style="font-size:14px;color:var(--muted);margin:0 0 8px"><b style="color:var(--ink)">AliExpress Affiliate API</b> — product feed with commission rates per product — real $ per sale from the program itself.</p>
+        <p style="font-size:14px;color:var(--muted);margin:0 0 8px"><b style="color:var(--ink)">Meta Ad Library API (EU/UK)</b> — ad targeting and advertiser data for EU/UK ads; shows who is paying to push what.</p>
+        <p style="font-size:14px;color:var(--muted);margin:0"><b style="color:var(--ink)">Amazon Creators API — not yet.</b> Amazon's product data API needs an active Associates account with <b>10 qualifying sales in 30 days</b> first. So the honest order is: get links → make first sales → then unlock the API. Phase 2 will wire the free APIs above into daily snapshots.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="prodH">
+    <div class="sec-head"><h2 id="prodH">Pick a product — tap a card, see everything</h2></div>
+    <p class="sec-sub">Made to be easy on your computer: <b style="color:var(--ink)">see it → tap it → decide.</b> Every card first shows only 4 things: <b style="color:var(--ink)">brand, name, price, and what people use it for.</b> Tap the big yellow button on any card and everything opens in one place — why it is hot, what buyers say, what you earn, and one clear answer: <b style="color:var(--ink)">Boost: YES, NO, or NOT YET</b> — with the math reason in simple words. Use the time pills above (24 hours / 5 / 10 / 30 days) to change the view.</p>
+    <div class="grid" id="productGrid"></div>
+    <div class="empty" id="emptyState">No product has a signal covering this window and market together. Try “Last 30 days” or “All signals”.</div>
+  </section>
+
+
+  <section aria-labelledby="mathH">
+    <div class="sec-head"><h2 id="mathH">Check my math — step by step</h2></div>
+    <p class="sec-sub">You demanded real data, never fake. So here is every key number with its <b>source, date, and what it measures</b> — and the maths shown in steps, so you can check it on your own phone calculator.</p>
+    <div class="tbl-wrap">
+      <div class="card"><h3 style="font-size:17px;margin-bottom:8px">Worked examples — do them yourself</h3>
+        <div class="prog"><h3>Camp Snap camera — best pay</h3><p>Step 1: price <b>$72.00</b> × commission <b>4%</b> = <b>$2.88</b> your pay per sale.<br>Step 2: $2.88 × <b>100 sales</b> = <b>$288</b>.<br>Step 3: $2.88 × 1,000 = $2,880. <span style="color:var(--faint)">Rate source: Amazon Associates US table, “everything else” 4%, checked Nov 2026.</span></p></div>
+        <div class="prog"><h3>Olive oil sprayer — tiny pay, huge volume</h3><p>Step 1: <b>$8.99</b> × <b>4.5%</b> (Kitchen rate) = $0.4046 → <b>$0.40</b> per sale.<br>Step 2: $0.40 × 100 = <b>$40</b>. Step 3: $0.40 × 1,000 = $400.<br><span style="color:var(--faint)">Volume source: Amazon “40,000+ bought last month” badge — a US national badge, reported 3 Dec 2026. It measures US purchases, not any one city.</span></p></div>
+        <div class="prog"><h3>Boost break-even — the honest test</h3><p>Formula: <b>sales needed = boost cost ÷ pay per sale</b>.<br>Example: $20 boost ÷ $0.40 = <b>50 sales</b> just to get your $20 back.<br>Then: 50 sales ÷ 500 clicks = <b>10% of clicks must buy</b>. Compare that with the 1–3% planning assumption used in the calculator below (a cautious rule-of-thumb, not a measured rate). That is why the boost calculator below says “do not boost” for cheap products. With the camera: $20 ÷ $2.88 = <b>7 sales</b> needed — 7 ÷ 500 clicks = <b>1.4%</b> — possible. Same steps, very different answer.</p></div>
+      </div>
+      <div class="card"><h3 style="font-size:17px;margin-bottom:8px">What each number measures</h3>
+        <table><thead><tr><th>Number you see</th><th>What it really is</th></tr></thead><tbody>
+        <tr><td>Est. units / month</td><td>An <b>estimate</b> from a research tool (AMZScout / Accio), Nov 2026, US national. Labelled “Est.” everywhere. Not Amazon's official count.</td></tr>
+        <tr><td>“40,000+ bought last month”</td><td>Amazon's own badge on the listing, US-wide, as reported 3 Dec 2026.</td></tr>
+        <tr><td>Suggested boost cities</td><td><b>My analysis</b> (season, weather, city size, shopping culture). <b>Not measured city data, and never city sales.</b> No product-level Trends export was run for this snapshot — each card instead links to a live Google Trends check for that exact product term so you can verify today's interest yourself.</td></tr>
+        <tr><td>Star ratings</td><td>From the linked shop/review page, with its rating count, checked Dec 2026. No rating is quoted where the source gave none.</td></tr>
+        <tr><td>Your pay $ / 100 sales</td><td> Pure maths: price × commission % × 100. A calculation, not a promise anyone will buy.</td></tr>
+        <tr><td>Prediction</td><td>Our analysis of season + signals. Always labelled Prediction. Never shown as a fact.</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="calcH">
+    <div class="sec-head"><h2 id="calcH">Do the money math yourself</h2></div>
+    <p class="sec-sub">Pick a product, or type any price. Move the sales slider. This is the whole business model — small piece, many sales.</p>
+    <div class="card">
+      <div class="presets" id="calcPresets" aria-label="Product presets"></div>
+      <div class="calc" style="margin-top:18px">
+        <div>
+          <div class="field"><label for="calcPrice">Product price ($)</label><input type="number" id="calcPrice" min="1" max="300" step="0.01" value="72" /></div>
+          <div class="field"><label for="calcRate">Commission rate (%) — from the Amazon table below</label><input type="number" id="calcRate" min="0" max="10" step="0.1" value="4" /></div>
+          <div class="field"><label for="calcSales">Sales through your link: <span class="mono" id="calcSalesLabel">100</span></label>
+            <input type="range" id="calcSales" min="10" max="2000" step="10" value="100" /></div>
+        </div>
+        <div class="calc-out">
+          <div><div class="calc-line">You earn per sale</div><div class="calc-big" id="calcPerSale">$2.88</div></div>
+          <div class="calc-line" id="calcTotalLine">On <b>100 sales</b> you earn <b>$288.00</b>. On 1,000 sales: <b>$2,880.00</b>.</div>
+          <p class="calc-line" style="margin:0">Honest note: this is math, not a promise. Real earnings depend on how many people actually buy through your link.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="boostH">
+    <div class="sec-head"><h2 id="boostH">Boost math — will paying for views make money, or lose it?</h2></div>
+    <p class="sec-sub">Later step, separate from the radar above: boost your social page to people in rich cities like New York — you choose the city and country when you boost, so followers do not matter for reach. They click your link and buy. This calculator tells you the truth <b>before</b> you spend. Try the default numbers first — they are the warning.</p>
+    <div class="card">
+      <div class="presets" aria-label="Boost examples">
+        <button class="preset" type="button" id="boostEx1">Example 1: $20 boost → $8.99 sprayer ($0.40/sale)</button>
+        <button class="preset" type="button" id="boostEx2">Example 2: $20 boost → $72 camera ($2.88/sale)</button>
+        <button class="preset" type="button" id="boostEx3">Example 3: Free traffic (no boost)</button>
+      </div>
+      <div class="calc" style="margin-top:18px">
+        <div>
+          <div class="field"><label for="bCost">Boost cost — money you pay the platform ($)</label><input type="number" id="bCost" min="0" step="1" value="20" /></div>
+          <div class="field"><label for="bClicks">Clicks on your link that the boost brings</label><input type="number" id="bClicks" min="0" step="10" value="500" /></div>
+          <div class="field"><label for="bConv">Conversion — of every 100 clicks, how many buy (%)</label><input type="number" id="bConv" min="0" max="100" step="0.1" value="2" />
+            <p style="font-size:12.5px;color:var(--faint);margin:5px 0 0">Planning assumption for this calculator only — not a measured rate from a source: we test 1–3% for cold traffic as a cautious rule-of-thumb. Your real rate can be lower or higher; only a small real test measures it.</p></div>
+          <div class="field"><label for="bPrice">Product price ($)</label><input type="number" id="bPrice" min="1" max="300" step="0.01" value="8.99" /></div>
+          <div class="field"><label for="bRate">Your commission (%)</label><input type="number" id="bRate" min="0" max="20" step="0.1" value="4.5" /></div>
+        </div>
+        <div class="calc-out">
+          <div><div class="calc-line">Expected result</div><div class="calc-big" id="bProfit">−$15.95</div></div>
+          <p class="calc-line" id="bDetail" style="margin:0"></p>
+          <div id="bVerdict" style="border-radius:12px;padding:13px 15px;font-size:14.5px"></div>
+        </div>
+      </div>
+      <div class="honest" style="margin-top:18px">
+        <h3>The hard truth about boosting</h3>
+        <p>When your pay is <b>$0.40–$1.00 per sale</b>, paid ads usually eat it. A $20 boost that brings 500 clicks at 2% buying gives you only 10 sales — at $0.40 that is $4 earned on $20 spent. <b>You lost $16.</b> Boosting only starts to work with a high pay per sale (like the $2.88 camera), a direct brand deal at 10%+, or clicks that cost almost nothing.</p>
+        <p><b>Free traffic pays pure profit:</b> every sale from a normal post, a group, or a video that spreads on its own costs you $0 — so even $0.40 a sale is real money. And one more trap: since April 2026, Amazon pays <b>nothing</b> on sales that come from paid or boosted ads linking to Amazon. So never boost a post whose link goes straight to Amazon — boost only where the program allows paid traffic (a brand's own program, or TikTok Shop's rules), or keep Amazon links for free traffic only.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rateH">
+    <div class="sec-head"><h2 id="rateH">What the big shops actually pay</h2></div>
+    <p class="sec-sub">Amazon Associates is free to join and is the fastest first link you can get — one account each for Amazon.com (US), Amazon.co.uk (UK) and Amazon.de (EU). US rates below are Amazon's published table, checked November 2026.</p>
+    <div class="tbl-wrap">
+      <div class="card">
+        <h3 style="font-size:17px;margin-bottom:8px">Amazon Associates — US commission by category</h3>
+        <table>
+          <thead><tr><th>Category</th><th>You get</th><th>On a $30 item</th></tr></thead>
+          <tbody>
+            <tr><td>Luxury Beauty</td><td class="rate">10%</td><td class="mono">$3.00</td></tr>
+            <tr><td>Handmade, Music, Digital Video</td><td class="rate">5%</td><td class="mono">$1.50</td></tr>
+            <tr><td>Kitchen, Books, Automotive</td><td class="rate">4.5%</td><td class="mono">$1.35</td></tr>
+            <tr><td>Clothes, Shoes, Jewellery, Amazon devices, everything else</td><td class="rate">4%</td><td class="mono">$1.20</td></tr>
+            <tr><td>Home, Beauty, Sports, Baby, Toys, Pets, Tools, Headphones</td><td class="rate">3%</td><td class="mono">$0.90</td></tr>
+            <tr><td>PC &amp; parts</td><td class="rate">2.5%</td><td class="mono">$0.75</td></tr>
+            <tr><td>Health &amp; Personal Care, Grocery</td><td class="rate">1%</td><td class="mono">$0.30</td></tr>
+            <tr><td>Gift cards, alcohol, vehicles</td><td class="rate">0%</td><td class="mono">$0.00</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px;color:var(--faint);margin:10px 0 0">Source: Amazon Associates Standard Commission Income Statement (US), as checked Aug–Nov 2026. Two 2026 rule changes: since 14 April 2026, sales from paid/boosted ads linking to Amazon earn nothing, and an order must ship and be paid within 180 days. <a href="https://amawp.com/amazon-associates-commission-rates/" target="_blank" rel="noopener">Rate table with sources</a></p>
+      </div>
+      <div class="card">
+        <div class="prog"><h3>eBay Partner Network</h3><p>Free to join. You link to eBay listings — strong for earbuds, phone cases and trading cards, where eBay US volume is huge. Your exact percentage is shown per category inside your dashboard after joining.</p></div>
+        <div class="prog"><h3>TikTok Shop Affiliate</h3><p>Free inside the TikTok app where available (US, UK and parts of the EU). Brands set their own commission per product — you see the exact $ per sale before you promote. This is where the Medicube masks and Laneige lip mask are moving fastest.</p></div>
+        <div class="prog"><h3>Etsy Affiliate (via Awin)</h3><p>Free to join through the Awin network. Best for handmade and gift items. Commission is shown in the program terms when you join — check it there before promoting.</p></div>
+        <div class="prog"><h3>Direct deals with small brands</h3><p>The biggest piece is often off Amazon: a small brand (Camp Snap, Medicube, TrendPlain) can give you your own discount code or link at 5–15% — but only if you ask. That is what the email builder below is for. Never invent a brand's rate: agree it in writing first.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="predH">
+    <div class="sec-head"><h2 id="predH">What we think rises next</h2></div>
+    <p class="sec-sub">These are <b>predictions</b> — our reading of the signals above, not facts and not promises. Each one names the real signal it stands on.</p>
+    <div class="pred-grid">
+      <div class="pred"><span class="tag">Prediction</span><h3>Home fitness jumps in January</h3>
+        <p>Resistance bands already sell an estimated <b>10,272/month</b> (AMZScout, Nov 2026), and the same source flags them for the <b>January fitness peak</b>. New Year resolutions are the most reliable season in US/UK/EU shopping. Get links ready in December, not January.</p></div>
+      <div class="pred"><span class="tag">Prediction</span><h3>K-beauty keeps climbing</h3>
+        <p>Medicube's jelly masks were among the <b>highest-converting beauty items on TikTok Shop</b> in December 2026 reporting, and Laneige's lip mask keeps topping viral lists. January is “new skin routine” season. We expect beauty under $25 to stay hot through winter.</p></div>
+      <div class="pred"><span class="tag">Prediction</span><h3>Screen-free cameras ride spring travel</h3>
+        <p>Camp Snap 2 ($70–75) rode the December gift wave on <b>nostalgia</b> — no screen, vintage look. The same feeling sells again for spring trips and festivals. It also pays the <b>best $ per sale on this page ($2.88)</b>, so even slow volume pays.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="mailH">
+    <div class="sec-head"><h2 id="mailH">Email the brand. Ask for your link.</h2></div>
+    <p class="sec-sub">Small brands say yes more often than big ones — they need sellers. Pick a brand, add your name, copy the email, and send it to the contact address on the brand's own website (usually in the footer, or their Instagram bio). Asking for even 1% is normal. Asking costs nothing.</p>
+    <div class="brand-list" id="brandList" role="group" aria-label="Choose a brand"></div>
+    <div class="card">
+      <div class="calc" style="grid-template-columns:1fr 2fr">
+        <div>
+          <div class="field"><label for="fName">Your name</label><input type="text" id="fName" placeholder="e.g. Zain" /></div>
+          <div class="field"><label for="fChannel">Where you will share the link</label><input type="text" id="fChannel" placeholder="e.g. my website and WhatsApp" /></div>
+          <div class="field"><label for="fPct">Commission you ask for (%)</label><input type="number" id="fPct" min="0.5" max="15" step="0.5" value="5" /></div>
+          <p style="font-size:13px;color:var(--muted);margin:0">Tip: 5% is a fair first ask for a small brand. If they say no, 2% still beats nothing — and Amazon's 3–4.5% is your backup plan.</p>
+        </div>
+        <div>
+          <label for="emailOut" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Your email — ready to copy</label>
+          <textarea id="emailOut" readonly></textarea>
+          <div class="btn-row">
+            <button class="btn primary" id="copyBtn" type="button">Copy email</button>
+            <a class="btn" id="mailtoBtn" href="#" target="_blank" rel="noopener">Open in my email app</a>
+            <span class="copied" id="copyMsg" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ol class="steps" style="margin-top:16px">
+      <li><b>Join Amazon Associates first</b> (free, same day) — US, UK and DE accounts. This gives you working links today, before any brand replies.</li>
+      <li><b>Send 5 brand emails this week</b> with the builder above. Small brands, real products from the radar. Expect silence from some — that is normal.</li>
+      <li><b>Share links where buyers already are:</b> short videos, gift lists, WhatsApp. In the US/UK/EU a $9–$40 “everyone is buying this” post converts because the price feels like nothing there.</li>
+      <li><b>Always say the link earns you a commission.</b> It is the law in the US, UK and EU, and honest labels build trust that lasts longer than one sale.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="howH">
+    <div class="honest">
+      <h3 id="howH">How this radar works — honestly</h3>
+      <p>Stores do <b>not</b> publish exact sales. Nobody outside Amazon knows the true number. So this page never invents one. It uses public signals anyone can check: research-tool estimates (AMZScout), Amazon's own “bought in the past month” badges reported by trend trackers, TikTok Shop reporting, eBay sales research, and trend trackers like NextBig. Every product card names its signal, its source and its date.</p>
+      <p>City rule: city lists are <b>suggested boost cities from our analysis</b>, not measured city data and never city sales — see the City &amp; Country view above. No product-level Google Trends export backs any city list here; each card carries a live Google Trends link for its product term so you can check interest yourself. The 24-hour window comes from fast signals — Amazon Movers &amp; Shakers (biggest sales-rank gains in 24 hours) and daily TikTok trend lists. The 30-day window comes from monthly estimates. When a product has no signal for a window, the filter hides it instead of guessing. Verdicts and “rises next” calls are our judgement on those signals, and predictions are labelled as predictions.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="srcH">
+    <h2 id="srcH" style="font-size:20px;margin-bottom:10px">Sources for this snapshot</h2>
+    <ul class="sources">
+      <li><a href="https://amzscout.net/what-to-sell-on-amazon/" target="_blank" rel="noopener">AMZScout — What to Sell on Amazon in December 2026</a> (updated 12 Nov 2026, Amazon US estimates): monthly sales and prices for baby grooming kit, acrylic drawers, potato ricer, seat cushion, resistance bands, kettlebell.</li>
+      <li><a href="https://savvyhomesavings.com/trending-2026-12-03/" target="_blank" rel="noopener">SavvyHomeSavings — 5 Things Everyone's Buying Right Now</a> (3 Dec 2026, from Google Trends, TikTok, Reddit and Amazon Movers &amp; Shakers): Laneige Lip Sleeping Mask $24; TrendPlain olive oil sprayer $8.99 with “40,000+ bought last month” badge.</li>
+      <li><a href="https://fintreat.com/article/846827-7-viral-tiktok-christmas-gifts-trending.html" target="_blank" rel="noopener">FinTreat — 7 Viral TikTok Christmas Gifts Trending in 2026</a> (Dec 2026): Medicube PDRN masks $19–25 and highest-converting on TikTok Shop; Camp Snap 2 camera $70–75; NeeDoh squishies under $10–15.</li>
+      <li><a href="https://hotgiftlist.com/guides/gifts-under-50/" target="_blank" rel="noopener">HotGiftList — Best Gifts Under $50</a> (updated 10 Dec 2026): COSRX and Laneige among the most popular gifts right now in the US.</li>
+      <li><a href="https://www.accio.com/business/best-selling-items-on-ebay-now" target="_blank" rel="noopener">Accio — Best Selling Items on eBay Now</a> (Nov 2026, eBay US): TAGRY wireless earbuds volume and price.</li>
+      <li><a href="https://nextbig.io/product/baby-shampoo-and-body-wash" target="_blank" rel="noopener">NextBig — Baby shampoo and body wash trend</a> (updated 6 Dec 2026): interest down 13% in the last 3 months, crowded, score 39/100 — our “cooling” example.</li>
+      <li><a href="https://amawp.com/amazon-associates-commission-rates/" target="_blank" rel="noopener">Amazon Associates commission rates 2026</a> (checked Aug 2026 against Amazon's own fee schedule) and <a href="https://www.theoryroad.com/insights/amazon-associates-commission-rates" target="_blank" rel="noopener">TheoryRoad rate table</a> (Nov 2026).</li>
+      <li><a href="https://support.google.com/trends/answer/4355212?hl=en-gb" target="_blank" rel="noopener">Google Trends Help — Explore results by region</a>: explains that Trends regional data is relative search interest (share of searches), not sales or counts. Linked here and per product as a live check only — this page does <b>not</b> claim a measured Trends export or city ranking for any product.</li>
+      <li><a href="https://www.indexbox.io/store/united-states-lip-care-market-analysis-forecast-size-trends-and-insights/" target="_blank" rel="noopener">IndexBox — US Lip Care Market 2026</a>: per-person lip-care use 30–50% higher in cold/dry states (Colorado, Utah, Minnesota, Northeast); Q4 is 30–35% of annual revenue.</li>
+      <li><a href="https://www.ama-assn.org/public-health/prevention-wellness/what-doctors-want-patients-know-about-winter-skin-care" target="_blank" rel="noopener">American Medical Association — Winter skin care (11 Dec 2026)</a>: cold air, wind and indoor heat pull moisture from skin; face, lips and ears are most exposed.</li>
+      <li><a href="https://k-duck.com/en/blog/korea-vs-us-kbeauty-number-ones" target="_blank" rel="noopener">K-duck — Korea vs US K-beauty #1s (Sep–Nov 2026)</a>: Laneige Lip Sleeping Mask is the most-searched lip-care product in 6 of 7 countries tracked.</li>
+      <li>Buyer feedback sources: <a href="https://www.bestbuy.com/product/camp-snap-gen-1-screen-free-digital-camera-black/J3R85PCKPK/sku/6643070?utm_source=meta&utm_medium=feed&fs=tpr1sy" target="_blank" rel="noopener">Best Buy — Camp Snap 4.7/5, 36 reviews, 92% recommend</a>; <a href="https://www.amazon.com/dp/B07XXPHQZK" target="_blank" rel="noopener">Amazon — Laneige 4.6/5, 28,099 ratings</a>; <a href="https://reviewdetector.ai/en/product/medicube-jelly-gel-mask-with-brightening-kojic-acid-turmeric-4ea/xup8daLJuRe6" target="_blank" rel="noopener">ReviewDetector — Medicube Jelly Gel Mask 4.6/5, 2,646 ratings</a>; <a href="https://www.tidyhacks.co/reviews/trendplain-glass-olive-oil-sprayer-2-in-1/" target="_blank" rel="noopener">TidyHacks — TrendPlain sprayer 4.6/5, 41,913 ratings</a>; <a href="https://www.isitworthitreviews.com/best-sellers/tagry-bluetooth-headphones-true-wireless-earbuds-best-seller" target="_blank" rel="noopener">IsItWorthIt — TAGRY X08 4.4/5, 90,066 ratings</a>.</li>
+      <li><a href="https://resellbot.com/top-categories-on-ebay-live/" target="_blank" rel="noopener">Resellbot — Top eBay Live categories by 30-day revenue</a> (captured as of 11 Dec 2026): trading cards, coins and watches lead eBay Live — noted, but mostly collector prices, so they stay off the beginner radar.</li>
+    </ul>
+  </section>
+
+  <footer>ADIN Trend Radar · Snapshot built 11 Dec 2026 · Numbers are estimates from the sources above, checked on the dates shown. Prices and rates change — check the shop before you promote. Nothing here is a promise of income.</footer>
+</div>
+
+</div></div>
+<script>
+"use strict";
+/* Single source of truth for every number on this page.
+   perSale and per100 are computed from price x rate — never typed twice. */
+var PRODUCTS = [
+  { id:"campsnap", name:"Camp Snap 2 — Screen-Free Digital Camera", brand:"Camp Snap", cat:"Cameras · nostalgia gift", price:72, rate:4.0,
+    regions:["US","UK","EU"], windows:["5d","10d","30d"], verdict:"rising", volume:null,
+    signal:"Viral TikTok gift pick for 2026 — retro, no screen, $70–75 at Camp Snap and Urban Outfitters.",
+    why:"<b>Best pay per sale on this page.</b> Nostalgia is the trend: young buyers want film feeling without film cost.",
+    src:"FinTreat, Dec 2026", srcUrl:"https://fintreat.com/article/846827-7-viral-tiktok-christmas-gifts-trending.html" },
+  { id:"cushion", name:"Memory Foam Seat Cushion", brand:"", cat:"Home & office comfort", price:69.99, rate:3.0,
+    regions:["US","UK","EU"], windows:["30d"], verdict:"hot", volume:18623,
+    signal:"<b>Est. 18,623 sold / month</b> on Amazon US — about $1.3M monthly revenue for the top listing type.",
+    why:"Desk workers buy comfort without thinking at this price. <b>High price = high pay per sale</b>, and it sells all year.",
+    src:"AMZScout estimates, Nov 2026", srcUrl:"https://amzscout.net/what-to-sell-on-amazon/" },
+  { id:"kettlebell", name:"Vinyl-Coated Kettlebell", brand:"", cat:"Sports & fitness", price:67.99, rate:3.0,
+    regions:["US"], windows:["30d"], verdict:"avoid", volume:8288,
+    signal:"<b>Est. 8,288 sold / month</b> on Amazon US. It sells — that is not the problem.",
+    why:"<b>Avoid as a beginner.</b> It is heavy: the source itself warns to check fees first. Heavy items mean costly returns and thin profit. Good pay per sale, bad first product.",
+    src:"AMZScout estimates, Nov 2026", srcUrl:"https://amzscout.net/what-to-sell-on-amazon/" },
+  { id:"babykit", name:"Baby Grooming Kit", brand:"", cat:"Baby care · gift", price:39.99, rate:3.0,
+    regions:["US","UK","EU"], windows:["30d"], verdict:"hot", volume:31764,
+    signal:"<b>Est. 31,764 sold / month</b> on Amazon US — the #1 volume product in the December list.",
+    why:"Baby showers and registries never stop. <b>Highest volume on the page</b> in the Amazon US list, at a gift-perfect price.",
+    src:"AMZScout estimates, Nov 2026", srcUrl:"https://amzscout.net/what-to-sell-on-amazon/" },
+  { id:"ricer", name:"Potato Ricer", brand:"", cat:"Kitchen", price:25.99, rate:4.5,
+    regions:["US","UK"], windows:["10d","30d"], verdict:"rising", volume:21099,
+    signal:"<b>Est. 21,099 sold / month</b> on Amazon US — flagged as a holiday-cooking seasonal peak.",
+    why:"Christmas cooking pushes it now, and Kitchen pays <b>4.5%</b> — one of Amazon's best rates. Seasonal, so ride it while it is hot.",
+    src:"AMZScout estimates, Nov 2026", srcUrl:"https://amzscout.net/what-to-sell-on-amazon/" },
+  { id:"bands", name:"Resistance Bands with Handles", brand:"", cat:"Sports & fitness", price:38.99, rate:3.0,
+    regions:["US","UK","EU"], windows:["30d"], verdict:"rising", volume:10272,
+    signal:"<b>Est. 10,272 sold / month</b> on Amazon US, with few reviews on the leaders — room for new promoters.",
+    why:"The source flags the <b>January fitness peak</b> ahead. Buyers in January pay fast and ask few questions.",
+    src:"AMZScout estimates, Nov 2026", srcUrl:"https://amzscout.net/what-to-sell-on-amazon/" },
+  { id:"tagry", name:"TAGRY Wireless Earbuds", brand:"TAGRY", cat:"Headphones · electronics", price:35.99, rate:3.0,
+    regions:["US"], windows:["30d"], verdict:"hot", volume:50669,
+    signal:"<b>Est. 50,669 sold / month</b> in eBay US research — the biggest volume found for this snapshot.",
+    why:"Everyone loses earbuds. At $36 in the US this is a no-think re-buy, and volume this big makes 3% real money.",
+    src:"Accio eBay US research, Nov 2026", srcUrl:"https://www.accio.com/business/best-selling-items-on-ebay-now" },
+  { id:"drawers", name:"Clear Stackable Acrylic Drawers", brand:"", cat:"Home organisation", price:25.99, rate:3.0,
+    regions:["US","UK","EU"], windows:["30d"], verdict:"hot", volume:28952,
+    signal:"<b>Est. 28,952 sold / month</b> on Amazon US — vanity and bathroom organisation demand.",
+    why:"Before/after organisation videos sell this by themselves. <b>Second-highest volume</b> in the Amazon list.",
+    src:"AMZScout estimates, Nov 2026", srcUrl:"https://amzscout.net/what-to-sell-on-amazon/" },
+  { id:"laneige", name:"Laneige Lip Sleeping Mask", brand:"Laneige", cat:"Beauty · lip care", price:24, rate:3.0,
+    regions:["US","UK","EU"], windows:["24h","5d","10d","30d"], verdict:"hot", volume:null,
+    signal:"Top pick on the 3 Dec 2026 “everyone's buying” list; that round-up reports the hashtag at <b>hundreds of millions of views</b> on TikTok — a views figure from the source, not a sales count.",
+    why:"A $24 stocking-stuffer that rich-country buyers grab without thinking. Small pay per sale, <b>very fast sales</b>.",
+    src:"SavvyHomeSavings, 3 Dec 2026", srcUrl:"https://savvyhomesavings.com/trending-2026-12-03/" },
+  { id:"medicube", name:"Medicube PDRN Pink Collagen Jelly Gel Mask", brand:"Medicube", cat:"Beauty · K-skincare", price:22, rate:3.0,
+    regions:["US","UK","EU"], windows:["24h","5d","10d"], verdict:"rising", volume:null,
+    signal:"Among the <b>highest-converting beauty items on TikTok Shop</b> in Dec 2026 reporting; packs at $19–25.",
+    why:"The mask changes colour as it works — it films itself. K-beauty is the strongest beauty signal right now.",
+    src:"FinTreat, Dec 2026", srcUrl:"https://fintreat.com/article/846827-7-viral-tiktok-christmas-gifts-trending.html" },
+  { id:"sprayer", name:"TrendPlain Glass Olive Oil Sprayer", brand:"TrendPlain", cat:"Kitchen gadget", price:8.99, rate:4.5,
+    regions:["US","UK","EU"], windows:["24h","10d","30d"], verdict:"hot", volume:null,
+    signal:"Amazon Best Seller with a <b>“40,000+ bought last month”</b> badge and 32,000+ reviews, reported 3 Dec 2026.",
+    why:"Your proof that tiny money counts: only <b>$0.40 a sale</b> — but at 40,000+ buyers a month, even a small share of that traffic is serious money.",
+    src:"SavvyHomeSavings, 3 Dec 2026", srcUrl:"https://savvyhomesavings.com/trending-2026-12-03/" },
+  { id:"needoh", name:"NeeDoh Squishy Toys", brand:"NeeDoh (Schylling)", cat:"Toys · fidget", price:12, rate:3.0,
+    regions:["US","UK"], windows:["24h","5d","10d"], verdict:"rising", volume:null,
+    signal:"<b>Restock hunts</b> across Target, Walmart and TikTok Shop in Dec 2026; singles under $10–15.",
+    why:"Cheap, fun, and people hunt for them — hunted products share well. Watch it: toys sell in waves, so move while the wave is up.",
+    src:"FinTreat, Dec 2026", srcUrl:"https://fintreat.com/article/846827-7-viral-tiktok-christmas-gifts-trending.html" },
+  { id:"shampoo", name:"Baby Shampoo & Body Wash (category)", brand:"", cat:"Health & personal care", price:13.58, rate:1.0,
+    regions:["US","UK","EU"], windows:["30d"], verdict:"cooling", volume:null,
+    signal:"Interest <b>down 13% in the last 3 months</b>; tracker score 39/100 and marked “crowded” (6 Dec 2026).",
+    why:"<b>Cooling — skip it.</b> Demand is real but falling, the shelf is full of giant brands, and this category pays only 1%. Your time earns more anywhere else on this page.",
+    src:"NextBig trend tracker, 6 Dec 2026", srcUrl:"https://nextbig.io/product/baby-shampoo-and-body-wash" }
+];
+PRODUCTS.forEach(function(p){
+  p.perSale = p.price * p.rate / 100;
+  p.per100 = p.perSale * 100;
+});
+/* City & Country view — cities are SUGGESTED boost cities from analysis,
+   NOT measured city data and NOT city sales. No product-level Trends export
+   was run. National sales signals stay national. Each card links to a live
+   Google Trends explore query for the exact product term for verification. */
+var CITY = {
+  campsnap:{country:"United States first · also UK / EU gift shops",cities:"Los Angeles · New York · London · Dubai",whyHot:"<b>Source:</b> Dec 2026 TikTok gift wave for retro, screen-free photos (FinTreat). <b>Analysis:</b> we suggest creative, travel and festival cities for this look — a suggestion, not a measured ranking.",good:"Best pay on the page — $2.88 a sale. One good video can pay like 7 sprayer sales.",bad:"$72 is not pocket money. Slower, gift-led buying. Photo quality is low on purpose — some buyers expect phone quality.",feedback:"<b>4.7 / 5 · 36 reviews · 92% would recommend</b> (Best Buy). Loved: very easy, fun film look, easy phone transfer. Weak point: shutter lag and poor low light (reviewers).",fbUrl:"https://www.bestbuy.com/product/camp-snap-gen-1-screen-free-digital-camera-black/J3R85PCKPK/sku/6643070?utm_source=meta&utm_medium=feed&fs=tpr1sy",past:"Past: niche camp camera, steady word of mouth through 2025–26 reviews.",next:"Prediction: rises again for spring trips and festivals — same nostalgia, new season.",boost:"Boost target (later): Los Angeles + New York first, then London. Followers do not matter; boosting lets you choose the city."},
+  cushion:{country:"United States · also UK / EU",cities:"New York · Toronto · London",whyHot:"<b>Analysis:</b> big office and work-from-home cities. Long sitting in winter = comfort buying. National signal stays national (AMZScout US).",good:"High price ($69.99) = $2.10 a sale, and it sells all year, not just Christmas.",bad:"Bulky to picture and ship-talk is boring. Many near-identical cushions compete.",feedback:"No single rating quoted — the AMZScout source publishes volume, not a rating. Check the live Amazon listing reviews before you promote.",fbUrl:"https://amzscout.net/what-to-sell-on-amazon/",past:"Past: est. 18,623 / month on Amazon US (Nov 2026).",next:"Prediction: steady in January — new-year desk and health resets keep comfort hot.",boost:"Boost target (later): New York first, then Toronto."},
+  kettlebell:{country:"United States only in this signal",cities:"— (national US signal only)",whyHot:"<b>Source:</b> AMZScout US monthly estimate. No city split is published, so we show none.",good:"Pays $2.04 a sale on paper.",bad:"Avoid for you: heavy item, costly returns, thin profit after fees — the source itself warns to check fees first.",feedback:"No rating quoted in the source. Volume only: est. 8,288 / month.",fbUrl:"https://amzscout.net/what-to-sell-on-amazon/",past:"Past: est. 8,288 / month (Nov 2026).",next:"Prediction: January fitness peak will lift it — still skip it; use the bands instead.",boost:"Boost target (later): do not boost — beginner trap."},
+  babykit:{country:"United States · also UK / EU",cities:"New York · Los Angeles · London · Toronto",whyHot:"<b>Analysis:</b> baby showers and gift registries run all year in every big city. National volume signal stays US-wide.",good:"Highest Amazon-list volume here (31,764 / mo) at a gift-perfect $39.99. Pays $1.20 a sale.",bad:"Baby products need trust. Never make health claims in your posts.",feedback:"No rating quoted in the source — volume signal only. Check live listing reviews first.",fbUrl:"https://amzscout.net/what-to-sell-on-amazon/",past:"Past: #1 volume in the December AMZScout list.",next:"Prediction: steady all year — babies do not follow seasons.",boost:"Boost target (later): New York + Los Angeles."},
+  ricer:{country:"United States · United Kingdom",cities:"New York · London · Toronto",whyHot:"<b>Source:</b> flagged as a holiday-cooking seasonal peak (AMZScout). <b>Analysis:</b> we suggest big home-cooking cities for the Christmas table rush — a suggestion, not a measured ranking.",good:"Kitchen pays 4.5% — $1.17 a sale — and 21,099 / month is strong volume.",bad:"Seasonal. After the holidays this cools fast — do not build your whole page on it.",feedback:"No rating quoted in the source — volume signal only. Check live listing reviews first.",fbUrl:"https://amzscout.net/what-to-sell-on-amazon/",past:"Past: est. 21,099 / month (Nov 2026).",next:"Prediction: cools in January as holiday cooking ends.",boost:"Boost target (later): New York + London, only while the season lasts."},
+  bands:{country:"United States · UK / EU",cities:"Los Angeles · New York · London · Sydney",whyHot:"<b>Source:</b> AMZScout flags the January fitness peak ahead. <b>Analysis:</b> we suggest gym and home-workout cities for the January fitness moment — a suggestion, not a measured ranking.",good:"Light, cheap to ship, films well at home. Perfect January product, ready in December.",bad:"Only $1.17 a sale and the January crowd is competitive — post early.",feedback:"No rating quoted in the source. Noted plus: few reviews on leaders = room for new promoters.",fbUrl:"https://amzscout.net/what-to-sell-on-amazon/",past:"Past: est. 10,272 / month (Nov 2026).",next:"Prediction: January jump — New Year fitness is the most reliable season in US/UK/EU shopping.",boost:"Boost target (later): Los Angeles + New York; London next. Sydney gets the summer-fitness angle."},
+  tagry:{country:"United States (eBay US signal)",cities:"New York · Los Angeles · Toronto · Sydney",whyHot:"<b>Analysis:</b> we suggest long-commute and gym cities — commuters and gym users are the obvious earbud buyers. Volume signal is national eBay US, not city data.",good:"Biggest volume found: 50,669 / month. At $35.99 in the US it is a no-think re-buy.",bad:"Very crowded. Sound and connection complaints mean pick the exact listing with care.",feedback:"<b>4.4 / 5 · 90,066 ratings</b> (Amazon X08 listing via review round-up). Loved: 60-hour total battery, comfort, price. Complaints: Bluetooth can drop and needs re-pairing.",fbUrl:"https://www.isitworthitreviews.com/best-sellers/tagry-bluetooth-headphones-true-wireless-earbuds-best-seller",past:"Past: biggest monthly volume in this snapshot (Nov 2026, Accio eBay US).",next:"Prediction: steady — earbuds are a replace-all-year product, with a gift bump in December.",boost:"Boost target (later): New York (commute angle) + Los Angeles."},
+  drawers:{country:"United States · also UK / EU",cities:"Los Angeles · New York · London · Sydney",whyHot:"<b>Analysis:</b> small-apartment cities love visible organisation. Before/after videos do the selling.",good:"Second-highest Amazon volume (28,952 / mo). Content almost makes itself.",bad:"Only $0.78 a sale — needs real volume to matter.",feedback:"No rating quoted in the source — volume signal only. Check live listing reviews first.",fbUrl:"https://amzscout.net/what-to-sell-on-amazon/",past:"Past: est. 28,952 / month (Nov 2026).",next:"Prediction: January 'new year, tidy home' reset gives it a second peak.",boost:"Boost target (later): Los Angeles + London."},
+  laneige:{country:"United States · UK · EU — strongest in cold places",cities:"New York · Toronto · London · Los Angeles",whyHot:"<b>Source:</b> cold, dry winter air pulls moisture from lips — face, lips and ears are most exposed (AMA, 11 Dec 2026). Lip-care use per person is 30–50% higher in cold/dry states: Colorado, Utah, Minnesota, Northeast (IndexBox). Suggested cities are analysis based on that cold-weather evidence — not a measured city ranking.",good:"Fast, proven seller. $24 feels like nothing in these markets, and it is the most-searched lip-care product in 6 of 7 countries tracked Sep–Nov 2026 (K-duck). Perfect stocking gift.",bad:"Only $0.72 a sale at 3% — you need volume. Big brand, so a direct deal is harder; Amazon / TikTok Shop link is the realistic start.",feedback:"<b>4.6 / 5 · 28,099 ratings</b> on Amazon. Loved: lips softer and smoother by morning, rescues peeling/flaky lips. Main complaint: $24 feels steep for a small pot — users answer that a jar lasts a long time.",fbUrl:"https://www.amazon.com/dp/B07XXPHQZK",past:"Past: #1 lip-care search in the US and 6 of 7 countries, Sep–Nov 2026 (K-duck / Google + NAVER data).",next:"Prediction: stays hot while winter lasts (Dec–Feb lip-care peak), then cools in spring.",boost:"Boost target (later): New York + Toronto + London — your cold watchlist cities. You choose the city when you boost — followers do not matter. Note: cold/dry state evidence (Colorado, Minnesota, Northeast) explains *why* cold cities win; the watchlist cities are where you act."},
+  medicube:{country:"United States · UK · EU",cities:"Los Angeles · New York · London · Dubai",whyHot:"<b>Source:</b> among the highest-converting beauty items on TikTok Shop in Dec 2026 (FinTreat). <b>Analysis:</b> we suggest big beauty/social cities for K-beauty, where TikTok beauty trends spread first — a suggestion, not a measured city ranking.",good:"It films itself — the mask changes colour as it works. Strong conversion means fewer clicks can still pay.",bad:"Only $0.66 a sale on Amazon's 3%. The real money needs a TikTok Shop or direct brand rate — ask with the email builder.",feedback:"<b>4.6 / 5 · 2,646 ratings</b> for the Medicube Jelly Gel Mask (Amazon, analysed Sep 2026). Loved: hydrating, bright, glowy, stays in place. Watch-out: brightening results vary; sheet versions can be messy and pricey.",fbUrl:"https://reviewdetector.ai/en/product/medicube-jelly-gel-mask-with-brightening-kojic-acid-turmeric-4ea/xup8daLJuRe6",past:"Past: K-beauty climbed all autumn on TikTok Shop.",next:"Prediction: keeps climbing into January 'new skin routine' season.",boost:"Boost target (later): Los Angeles + New York; London and Dubai next."},
+  sprayer:{country:"United States · also UK / EU",cities:"New York · Los Angeles · Toronto · London",whyHot:"<b>Source:</b> Amazon '40,000+ bought last month' badge, reported 3 Dec 2026 — a national US badge, not city sales. <b>Analysis:</b> we suggest these cities for air-fryer and home-cooking audiences — a suggestion, not measured search data.",good:"Proof tiny money counts: huge, proven demand and Kitchen pays 4.5%. Perfect free-traffic product.",bad:"Only $0.40 a sale. Never pay to boost a direct Amazon link — since April 2026 Amazon pays $0 on paid-ad sales (see boost math).",feedback:"<b>4.6 / 5 · 41,913 ratings</b> (Amazon via TidyHacks). Loved: easy to use, stays clean, fine mist for air fryers. Complaints: dripping from the pour spout, spray can clog, trigger wear over time.",fbUrl:"https://www.tidyhacks.co/reviews/trendplain-glass-olive-oil-sprayer-2-in-1/",past:"Past: 32,000+ reviews already before the December badge wave.",next:"Prediction: steady — cooking is all-year; January healthy-cooking adds a small lift.",boost:"Boost target (later): free traffic only for Amazon links. If the brand gives a direct program, target New York + Los Angeles."},
+  needoh:{country:"United States · United Kingdom",cities:"New York · Los Angeles · London",whyHot:"<b>Source:</b> restock hunts across Target, Walmart and TikTok Shop in Dec 2026 (FinTreat). Suggested cities are analysis — big Target / Walmart / TikTok shopping audiences — not measured city data.",good:"Cheap, fun, hunted — hunted products get shared for free, which is free traffic for you.",bad:"Toys move in waves. When the wave drops, sales drop with it. Only $0.36 a sale.",feedback:"No rating quoted in the source — demand signal is restock hunts and sell-outs. Check the live listing before promoting.",fbUrl:"https://fintreat.com/article/846827-7-viral-tiktok-christmas-gifts-trending.html",past:"Past: repeated sell-outs built the hunt in late 2026.",next:"Prediction: wave cools after the gift season unless a new restock story starts.",boost:"Boost target (later): New York, only while the wave is up."},
+  shampoo:{country:"United States · UK · EU — cooling everywhere",cities:"— (falling in all tracked markets)",whyHot:"Not hot. <b>Source:</b> interest down 13% in 3 months, tracker score 39/100, marked 'crowded' (NextBig, 6 Dec 2026).",good:"Honest answer: nothing for a beginner. Demand exists, but it is falling.",bad:"Pays only 1% ($0.14 a sale), giant brands own the shelf, and the trend points down.",feedback:"No rating quoted — the tracker scores the trend, not reviews. That falling score is the feedback that matters here.",fbUrl:"https://nextbig.io/product/baby-shampoo-and-body-wash",past:"Past: interest down 13% over the last 3 months.",next:"Prediction: keeps cooling — skip it and spend time on the rising products.",boost:"Boost target (later): do not boost."}
+};
+PRODUCTS.forEach(function(p){ var c = CITY[p.id]; if(c){ p.city=c; } });
+/* Live verification link per product — the exact Trends explore query for
+   that product term. This is a check the reader runs, not a measured export. */
+var TRENDS_TERM = {
+  campsnap:"Camp Snap camera", cushion:"memory foam seat cushion", kettlebell:"kettlebell",
+  babykit:"baby grooming kit", ricer:"potato ricer", bands:"resistance bands",
+  tagry:"TAGRY wireless earbuds", drawers:"stackable acrylic drawers",
+  laneige:"Laneige Lip Sleeping Mask", medicube:"Medicube PDRN mask",
+  sprayer:"olive oil sprayer", needoh:"NeeDoh", shampoo:"baby shampoo"
+};
+var USAGE = {
+  campsnap:"People use it to take fun, old-style photos with no phone screen — on trips, at parties, and as a gift.",
+  cushion:"People sit on it at a desk or in a car to make a hard chair soft and help sore backs.",
+  kettlebell:"People swing and lift it at home to get stronger and fit.",
+  babykit:"Parents use the small tools in it to care for a new baby — tiny nails, nose and hair.",
+  ricer:"People push cooked potatoes through it to make smooth mashed potatoes with no lumps.",
+  bands:"People pull these stretchy bands to train arms and legs at home, with no heavy weights.",
+  tagry:"People listen to music and phone calls with no wires — at work, on the bus, and at the gym.",
+  drawers:"People stack them on a desk or in the bathroom to keep small things tidy and easy to see.",
+  laneige:"People put it on their lips at night, so dry and cracked lips feel soft by morning.",
+  medicube:"People wear this jelly mask on the face to make skin feel wet, bright and smooth.",
+  sprayer:"People spray a fine mist of olive oil on food and pans — less oil, no mess. Great for air fryers.",
+  needoh:"People squeeze this soft toy in the hand to feel calm and keep busy hands busy.",
+  shampoo:"Parents wash a baby\u2019s hair and body with this gentle soap at bath time."
+};
+PRODUCTS.forEach(function(p){ p.useFor = USAGE[p.id] || ""; p.brandLabel = p.brand ? ("Brand: " + p.brand) : "No single brand \u2014 many sellers sell this type of product"; });
+function boostVerdict(p){
+  var need = Math.ceil(20 / p.perSale);
+  var pct = (need / 500 * 100).toFixed(1);
+  if (p.verdict === "avoid") return {k:"no", label:"Boost: NO", reason:"Do not boost this one. It is heavy \u2014 returns cost a lot and eat the money. The math: $20 boost \u00f7 " + money(p.perSale) + " a sale = " + need + " sales just to get your $20 back, before the return problem. Skip it."};
+  if (p.verdict === "cooling") return {k:"no", label:"Boost: NO", reason:"Do not boost this one. Fewer people want it now (interest down 13% in 3 months) and it pays only " + money(p.perSale) + " a sale \u2014 $20 \u00f7 " + money(p.perSale) + " = " + need + " sales needed just to break even. Skip it."};
+  if (p.perSale >= 2) return {k:"yes", label:"Boost: YES \u2014 but only the right way", reason:"The pay is high: " + money(p.perSale) + " a sale. Math: $20 boost \u00f7 " + money(p.perSale) + " = only " + need + " sales to get your $20 back. At 500 clicks, that is " + pct + "% of clicks buying \u2014 close to the normal 2 in 100 planning guess, so it can work. Right way only: boost a post that uses a brand program or TikTok Shop link. Never boost a direct Amazon link \u2014 Amazon pays $0 for sales from paid ads. Start with $20, check day one."};
+  if (p.perSale >= 0.6) return {k:"notyet", label:"Boost: NOT YET", reason:"Not yet. Math: $20 boost \u00f7 " + money(p.perSale) + " a sale = " + need + " sales just to get your $20 back. At 500 clicks that means " + pct + "% of clicks must buy \u2014 more than the normal 2 in 100 planning guess. First get a direct brand deal (ask 5\u201310% with the email tool below) or grow free posts. With a better rate, this can become a YES."};
+  return {k:"no", label:"Boost: NO \u2014 free posts only", reason:"Do not pay to boost this one. It pays only " + money(p.perSale) + " a sale. Math: $20 \u00f7 " + money(p.perSale) + " = " + need + " sales just to get your $20 back \u2014 at 500 clicks, " + pct + "% of clicks would have to buy. That almost never happens. Post it for free instead: free sales are pure profit, even at " + money(p.perSale) + "."};
+}
+PRODUCTS.forEach(function(p){ p.trendsTerm = TRENDS_TERM[p.id] || p.name; p.trendsUrl = "https://trends.google.com/trends/explore?q=" + encodeURIComponent(p.trendsTerm); });
+
+function money(n){ return "$" + n.toFixed(2); }
+function money0(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
+
+/* ---------- chart (hand-authored SVG, data from PRODUCTS) ---------- */
+var SHORT = { tagry:"TAGRY Earbuds", babykit:"Baby Grooming Kit", drawers:"Acrylic Drawers", ricer:"Potato Ricer", cushion:"Seat Cushion", bands:"Resistance Bands", kettlebell:"Kettlebell" };
+(function buildChart(){
+  var rows = PRODUCTS.filter(function(p){ return p.volume; }).sort(function(a,b){ return b.volume - a.volume; });
+  var max = Math.max.apply(null, rows.map(function(p){ return p.volume; }));
+  var compact = (document.getElementById("chartBox").clientWidth || 860) < 620;
+  var W = compact ? 560 : 860, rowH = compact ? 38 : 34, top = 26, left = compact ? 132 : 168, right = compact ? 62 : 78, H = top + rows.length * rowH + 28;
+  var plotW = W - left - right;
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Bar chart of estimated monthly units sold" style="display:block">';
+  [0, 0.25, 0.5, 0.75, 1].forEach(function(f){
+    var x = left + plotW * f, v = Math.round(max * f);
+    s += '<line x1="' + x + '" y1="' + (top - 6) + '" x2="' + x + '" y2="' + (H - 28) + '" stroke="var(--line)" stroke-width="1"/>';
+    s += '<text x="' + x + '" y="' + (H - 8) + '" font-size="11" fill="var(--faint)" text-anchor="middle">' + v.toLocaleString("en-US") + '</text>';
+  });
+  rows.forEach(function(p, i){
+    var y = top + i * rowH, bw = Math.max(3, plotW * p.volume / max);
+    var label = SHORT[p.id] || p.name;
+    s += '<text x="' + (left - 10) + '" y="' + (y + 16) + '" font-size="' + (compact ? 13 : 12) + '" fill="var(--ink)" text-anchor="end">' + label + '</text>';
+    s += '<rect x="' + left + '" y="' + y + '" width="' + bw + '" height="20" rx="5" fill="var(--money)"/>';
+    s += '<text x="' + (left + bw + 8) + '" y="' + (y + 15) + '" font-size="12" font-weight="600" fill="var(--ink)">' + p.volume.toLocaleString("en-US") + '</text>';
+  });
+  s += '</svg>';
+  document.getElementById("chartBox").innerHTML = s;
+})();
+
+/* ---------- product cards + filters ---------- */
+var state = { window: "30d", region: "all", sort: "earn" };
+var grid = document.getElementById("productGrid");
+var VERDICTS = { hot:["Hot","v-hot"], rising:["Rising","v-rising"], cooling:["Cooling","v-cooling"], avoid:["Avoid — beginner trap","v-avoid"] };
+var openId = null;
+function render(){
+  var list = PRODUCTS.filter(function(p){
+    var wok = state.window === "all" || p.windows.indexOf(state.window) !== -1;
+    var rok = state.region === "all" || p.regions.indexOf(state.region) !== -1;
+    return wok && rok;
+  });
+  list.sort(function(a,b){
+    if (state.sort === "earn") return b.per100 - a.per100;
+    if (state.sort === "persale") return b.perSale - a.perSale;
+    if (state.sort === "priceAsc") return a.price - b.price;
+    return (b.volume || 0) - (a.volume || 0);
+  });
+  grid.innerHTML = list.map(function(p, i){
+    var v = VERDICTS[p.verdict];
+    var bv = boostVerdict(p);
+    var bcls = bv.k === "yes" ? "b-yes" : (bv.k === "notyet" ? "b-notyet" : "b-no");
+    var isOpen = openId === p.id;
+    var brandHtml = p.brand ? ('Brand: <b>' + p.brand + '</b>') : '<span class="generic">No single brand \u2014 many sellers sell this type</span>';
+    return '<article class="p-card' + (isOpen ? ' open' : '') + '">'
+      + '<div class="p-top"><span class="rank">#' + (i + 1) + ' in this view</span><span class="verdict ' + v[1] + '">' + v[0] + '</span></div>'
+      + '<div class="brandline">' + brandHtml + '</div>'
+      + '<div><h3>' + p.name + '</h3><div class="cat">' + p.cat + '</div></div>'
+      + '<div class="price-row"><span class="price">' + money(p.price) + '</span><span class="regions">Sold in: ' + p.regions.join(" \u00b7 ") + '</span></div>'
+      + '<div class="usefor"><span class="ul">People use it for\u2026</span>' + p.useFor + '</div>'
+      + '<div class="earn"><div><div class="v">' + money(p.perSale) + '</div><div class="k">your pay per sale \u00b7 ' + p.rate.toFixed(1) + '%</div></div>'
+      + '<div><div class="v">' + money0(p.per100) + '</div><div class="k">your pay per 100 sales</div></div></div>'
+      + '<span class="boostbadge ' + bcls + '">' + bv.label + '</span>'
+      + '<button class="tapbtn" type="button" data-open="' + p.id + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' + (isOpen ? 'Close \u25b2' : 'Tap to see everything \u25bc') + '</button>'
+      + '<div class="p-detail">'
+      + '<div class="signal">' + p.signal + '</div>'
+      + '<p class="why" style="margin-top:10px">' + p.why + '</p>'
+      + '<div class="boostbox ' + bcls + '" style="margin-top:10px"><b>' + bv.label + '.</b> ' + bv.reason + '</div>'
+      + (p.city ? '<div class="citybox">'
+        + '<div class="row"><span class="lbl">Country \u2014 where it sells</span>' + p.city.country + '</div>'
+        + '<div class="row"><span class="lbl">Suggested boost cities \u2014 my analysis, not measured city data</span>' + p.city.cities + '</div>'
+        + '<div class="row"><span class="lbl">Why we suggest these cities (analysis)</span>' + p.city.whyHot + '</div>'
+        + '<div class="row"><span class="lbl">Check it yourself</span><a href="' + p.trendsUrl + '" target="_blank" rel="noopener">Check live on Google Trends \u2014 \u201c' + p.trendsTerm + '\u201d</a> \u00b7 Real search interest by place. It is a share of searches, not sales.</div>'
+        + '<div class="row"><span class="lbl">Good for you</span>' + p.city.good + '</div>'
+        + '<div class="row"><span class="lbl">Not good / risks</span>' + p.city.bad + '</div>'
+        + '<div class="row"><span class="lbl">What buyers say</span>' + p.city.feedback + ' <a href="' + p.city.fbUrl + '" target="_blank" rel="noopener">Feedback source</a></div>'
+        + '<div class="timeline"><div><span class="th">Past</span>' + p.city.past + '</div><div><span class="th">Now \u2014 this window</span>' + p.signal + '</div><div><span class="th pred">Next \u2014 Prediction</span>' + p.city.next + '</div></div>'
+        + '<div class="row"><span class="lbl">Where to boost later</span>' + p.city.boost + '</div>'
+        + '</div>' : '')
+      + '<div class="src" style="margin-top:10px">Signal source: <a href="' + p.srcUrl + '" target="_blank" rel="noopener">' + p.src + '</a> \u00b7 Commission: Amazon Associates category rate</div>'
+      + '</div>'
+      + '</article>';
+  }).join("");
+  document.getElementById("emptyState").style.display = list.length ? "none" : "block";
+  document.getElementById("resultCount").textContent = "Showing " + list.length + " of " + PRODUCTS.length + " products. Tap any card to open it.";
+}
+grid.addEventListener("click", function(e){
+  var btn = e.target.closest("[data-open]"); if (!btn) return;
+  openId = (openId === btn.dataset.open) ? null : btn.dataset.open;
+  render();
+  if (openId) { var el = grid.querySelector('[data-open="' + openId + '"]'); if (el) el.closest(".p-card").scrollIntoView({behavior:"smooth", block:"nearest"}); }
+});
+function wirePills(id, key){
+  var box = document.getElementById(id);
+  box.addEventListener("click", function(e){
+    var btn = e.target.closest("button"); if (!btn) return;
+    box.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+    btn.setAttribute("aria-pressed", "true");
+    state[key] = btn.dataset.window || btn.dataset.region;
+    render();
+  });
+}
+wirePills("windowPills", "window");
+wirePills("regionPills", "region");
+document.getElementById("sortSel").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
+render();
+
+/* ---------- calculator ---------- */
+var cPrice = document.getElementById("calcPrice"), cRate = document.getElementById("calcRate"),
+    cSales = document.getElementById("calcSales"), cLabel = document.getElementById("calcSalesLabel");
+function calc(){
+  var price = parseFloat(cPrice.value) || 0, rate = parseFloat(cRate.value) || 0, sales = parseInt(cSales.value, 10) || 0;
+  var per = price * rate / 100;
+  cLabel.textContent = sales.toLocaleString("en-US");
+  document.getElementById("calcPerSale").textContent = money(per);
+  document.getElementById("calcTotalLine").innerHTML = "Steps: " + money(price) + " × " + rate + "% = <b>" + money(per) + "</b> per sale. Then " + money(per) + " × <b>" + sales.toLocaleString("en-US") + " sales</b> = <b>" + money(per * sales) + "</b>. Per 100 sales: <b>" + money(per * 100) + "</b>.";
+}
+[cPrice, cRate, cSales].forEach(function(el){ el.addEventListener("input", calc); });
+var presetBox = document.getElementById("calcPresets");
+PRODUCTS.slice().sort(function(a,b){ return b.per100 - a.per100; }).slice(0, 6).forEach(function(p){
+  var b = document.createElement("button");
+  b.className = "preset"; b.type = "button";
+  b.textContent = p.name.split("—")[0].split("(")[0].trim() + " · " + money(p.perSale) + "/sale";
+  b.addEventListener("click", function(){ cPrice.value = p.price; cRate.value = p.rate; calc(); });
+  presetBox.appendChild(b);
+});
+calc();
+
+/* ---------- boost calculator ---------- */
+var bCost = document.getElementById("bCost"), bClicks = document.getElementById("bClicks"),
+    bConv = document.getElementById("bConv"), bPrice = document.getElementById("bPrice"), bRate = document.getElementById("bRate");
+function boost(){
+  var cost = parseFloat(bCost.value) || 0, clicks = parseFloat(bClicks.value) || 0,
+      conv = parseFloat(bConv.value) || 0, price = parseFloat(bPrice.value) || 0, rate = parseFloat(bRate.value) || 0;
+  var perSale = price * rate / 100;
+  var sales = clicks * conv / 100;
+  var earned = sales * perSale;
+  var profit = earned - cost;
+  var breakEvenConv = (perSale > 0 && clicks > 0) ? (cost / (clicks * perSale) * 100) : 0;
+  var salesNeeded = perSale > 0 ? Math.ceil(cost / perSale) : 0;
+  var el = document.getElementById("bProfit");
+  el.textContent = (profit < 0 ? "−$" : "+$") + Math.abs(profit).toFixed(2) + (cost === 0 ? " earned" : (profit < 0 ? " lost" : " profit"));
+  el.style.color = profit < 0 ? "var(--hot)" : "var(--good)";
+  document.getElementById("bDetail").innerHTML =
+    "Expected sales: <b>" + sales.toFixed(1) + "</b> · Commission earned: <b>" + money(earned) + "</b> · Boost cost: <b>" + money(cost) + "</b><br>" +
+    "Steps: " + money(price) + " × " + rate + "% = " + money(perSale) + " per sale · " + clicks.toLocaleString("en-US") + " clicks × " + conv + "% = " + sales.toFixed(1) + " sales · Sales needed just to break even: <b>" + salesNeeded.toLocaleString("en-US") + "</b> · Break-even conversion: <b>" + breakEvenConv.toFixed(1) + "%</b> of clicks must buy.";
+  var v = document.getElementById("bVerdict");
+  if (cost === 0) {
+    v.style.background = "color-mix(in srgb,var(--good) 12%,transparent)";
+    v.innerHTML = "<b>Verdict: Free traffic — pure profit.</b> No boost cost, so every commission dollar is yours. This is why organic posts come first.";
+  } else if (profit < 0) {
+    v.style.background = "color-mix(in srgb,var(--hot) 12%,transparent)";
+    v.innerHTML = "<b>Verdict: Do NOT boost this.</b> You would need " + breakEvenConv.toFixed(1) + "% of clicks to buy just to get your money back — compare that with the 1–3% planning assumption in this calculator (a rule-of-thumb, not a measured rate). Sell this one with free traffic, or pick a product that pays more per sale.";
+  } else if (profit < earned * 0.25) {
+    v.style.background = "color-mix(in srgb,var(--money) 12%,transparent)";
+    v.innerHTML = "<b>Verdict: It works, but barely.</b> Profit is thin — if clicks cost a little more or fewer people buy, it flips to a loss. Test with the smallest boost first.";
+  } else {
+    v.style.background = "color-mix(in srgb,var(--good) 12%,transparent)";
+    v.innerHTML = "<b>Verdict: This boost can work.</b> Pay per sale is high enough to carry the ad cost at this conversion. Still start small and check the real numbers after day one.";
+  }
+}
+[bCost, bClicks, bConv, bPrice, bRate].forEach(function(elm){ elm.addEventListener("input", boost); });
+function setBoost(cost, clicks, conv, price, rate){ bCost.value = cost; bClicks.value = clicks; bConv.value = conv; bPrice.value = price; bRate.value = rate; boost(); }
+document.getElementById("boostEx1").addEventListener("click", function(){ setBoost(20, 500, 2, 8.99, 4.5); });
+document.getElementById("boostEx2").addEventListener("click", function(){ setBoost(20, 500, 2, 72, 4); });
+document.getElementById("boostEx3").addEventListener("click", function(){ setBoost(0, 500, 2, 8.99, 4.5); });
+boost();
+
+/* ---------- email builder ---------- */
+var BRANDS = [
+  { name:"Medicube", product:"PDRN Pink Collagen Jelly Gel Mask", note:"K-beauty · TikTok Shop star" },
+  { name:"Camp Snap", product:"Camp Snap 2 Screen-Free Camera", note:"Small brand · best $ per sale" },
+  { name:"TrendPlain", product:"Glass Olive Oil Sprayer", note:"Small brand · 40,000+ bought last month" },
+  { name:"Laneige", product:"Lip Sleeping Mask", note:"Big brand — Amazon link may be easier" },
+  { name:"NeeDoh (Schylling)", product:"NeeDoh Squishy Toys", note:"Toy brand · restock-hunt demand" }
+];
+var chosenBrand = BRANDS[0];
+var brandBox = document.getElementById("brandList");
+BRANDS.forEach(function(b, i){
+  var btn = document.createElement("button");
+  btn.className = "brand"; btn.type = "button";
+  btn.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+  btn.innerHTML = "<b>" + b.name + "</b><span>" + b.note + "</span>";
+  btn.addEventListener("click", function(){
+    chosenBrand = b;
+    brandBox.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+    btn.setAttribute("aria-pressed", "true");
+    buildEmail();
+  });
+  brandBox.appendChild(btn);
+});
+function buildEmail(){
+  var name = document.getElementById("fName").value.trim() || "Zain";
+  var channel = document.getElementById("fChannel").value.trim() || "my website and social pages";
+  var pct = document.getElementById("fPct").value || "5";
+  var text = "Subject: I want to sell your " + chosenBrand.product + " — affiliate link request\n\n"
+    + "Hello " + chosenBrand.name + " team,\n\n"
+    + "My name is " + name + ". I run a small trend page that tracks what is selling right now in the US, UK and EU. Your " + chosenBrand.product + " is on my list — demand for it is strong right now.\n\n"
+    + "I would like to promote it through " + channel + " using my own affiliate link or discount code, so every sale I bring you is tracked fairly.\n\n"
+    + "Would you give me an affiliate link at " + pct + "% commission per sale? I am happy to start smaller and prove sales first. I will always label my link as an affiliate link, clearly and honestly.\n\n"
+    + "If you already have an affiliate program, please send me the join link. If not, I can also start through Amazon Associates today — just tell me which store link you prefer I use.\n\n"
+    + "Thank you for your time. I look forward to selling with you.\n\n"
+    + "Best regards,\n" + name;
+  document.getElementById("emailOut").value = text;
+  document.getElementById("mailtoBtn").href = "mailto:?subject=" + encodeURIComponent("I want to sell your " + chosenBrand.product + " — affiliate link request") + "&body=" + encodeURIComponent(text.replace(/^Subject:.*\n\n/, ""));
+}
+["fName","fChannel","fPct"].forEach(function(id){ document.getElementById(id).addEventListener("input", buildEmail); });
+buildEmail();
+/* ---------- Geography Explorer (Phase 1) ---------- */
+var GEO_TERMS = ["Laneige Lip Sleeping Mask","Medicube PDRN mask","olive oil sprayer","Camp Snap camera","TAGRY wireless earbuds","resistance bands"];
+var COUNTRIES = [
+ {id:"US",name:"United States",tier:1,q:"good",region:"US",geo:"US",cities:[["New York","US-NY"],["Los Angeles","US-CA"],["Chicago","US-IL"],["Houston","US-TX"],["Miami","US-FL"],["Seattle","US-WA"]],hot:"Beauty (Laneige, Medicube), kitchen sprayer, earbuds — fast daily signals plus the biggest monthly volumes on this page.",notHot:"Baby shampoo category — interest down 13% in 3 months (NextBig). Kettlebell sells but is a beginner trap (heavy returns).",going:"Gift season + cold winter in the north-east. January fitness peak is next.",money:"Amazon Associates US (.com) — free to join. Rates 1–10% by category (table below). Never boost a direct Amazon link: paid-ad sales pay $0 since April 2026."},
+ {id:"GB",name:"United Kingdom",tier:1,q:"good",region:"UK",geo:"GB",cities:[["London",""],["Manchester",""],["Birmingham",""],["Edinburgh",""]],hot:"Same winter beauty + gift signals as the US: Laneige, Medicube, cozy home.",notHot:"Baby shampoo category is cooling in the UK signal too.",going:"December gift buying, then January home-reset and fitness.",money:"Amazon Associates UK (.co.uk) — separate free account from the US one. TikTok Shop UK affiliate is also open."},
+ {id:"DE",name:"Germany",tier:1,q:"good",region:"EU",geo:"DE",cities:[["Berlin",""],["Munich",""],["Hamburg",""],["Frankfurt",""],["Cologne",""]],hot:"EU-covered products on this page (beauty, home organisation) sell on Amazon.de — the EU signal includes Germany.",notHot:"No Germany-only product tracker in this snapshot — we show the EU signal and label it as EU, not German sales.",going:"Biggest Amazon market in Europe; winter + gift season applies the same as the UK.",money:"Amazon Associates DE (.de) — third free account. EU rules: always label affiliate links."},
+ {id:"CA",name:"Canada",tier:1,q:"thin",region:null,geo:"CA",cities:[["Toronto",""],["Vancouver",""],["Montreal",""],["Calgary",""]],hot:"Analysis only in this snapshot: cold-winter beauty (Laneige) fits Toronto winters — suggested, not measured for Canada.",notHot:"No Canada-specific product signal in this snapshot. We do not borrow US numbers and call them Canadian.",going:"Very cold winters + strong online shopping make Canada a Phase 2 priority for daily snapshots.",money:"Amazon Associates Canada (.ca) exists — join when you are ready to post for Canada."},
+ {id:"AU",name:"Australia",tier:1,q:"thin",region:null,geo:"AU",cities:[["Sydney",""],["Melbourne",""],["Brisbane",""],["Perth",""]],hot:"Analysis only: home organisation + K-beauty. Remember December is summer in Australia — sell summer angles, not winter ones.",notHot:"Winter products (heated/cozy) are the wrong season there right now.",going:"English-speaking, rich, phone-shopping market. Season is opposite to the US/UK.",money:"Amazon Associates Australia (.com.au). Check each brand program for AU shipping before posting."},
+ {id:"AE",name:"United Arab Emirates",tier:1,q:"thin",region:null,geo:"AE",cities:[["Dubai",""],["Abu Dhabi",""],["Sharjah",""]],hot:"Analysis only: beauty (K-beauty) fits Dubai's high-spending, social-shopping culture.",notHot:"No UAE product signal in this snapshot — no numbers are shown for the UAE, on purpose.",going:"Very high spending per buyer; English is widely used for shopping.",money:"Amazon.ae has its own affiliate route; many Dubai sales also run through brand programs and noon — agree rates in writing first."},
+ {id:"FR",name:"France",tier:1,q:"thin",region:"EU",geo:"FR",cities:[["Paris",""],["Lyon",""],["Marseille",""]],hot:"EU signal covers France for beauty/home products. Note: in the K-duck study, Laneige was #1 in 6 of 7 countries — France was the exception, still strong but not #1.",notHot:"No France-only tracker in this snapshot.",going:"Posts for France need French language — budget that step before boosting there.",money:"Amazon Associates FR (.fr). French posts must label affiliate links too."},
+ {id:"IE",name:"Ireland",tier:1,q:"thin",region:"UK",geo:"IE",cities:[["Dublin",""],["Cork",""],["Galway",""]],hot:"Irish buyers mostly shop Amazon.co.uk — the UK signal is the closest honest proxy, labelled as UK, not Irish sales.",notHot:"No Ireland-only product data in this snapshot.",going:"English-speaking, rich, same winter/gift season as the UK.",money:"Use the UK Associates account for .co.uk links Irish buyers use."},
+ {id:"NL",name:"Netherlands",tier:1,q:"thin",region:"EU",geo:"NL",cities:[["Amsterdam",""],["Rotterdam",""],["Utrecht",""]],hot:"EU signal covers the Netherlands (Amazon.nl + bol.com are the big shops). Beauty/home products carry over.",notHot:"No Netherlands-only tracker in this snapshot.",going:"Very high online-shopping rate per person in Europe.",money:"Amazon Associates NL (.nl) or bol.com partner program — check terms when you join."},
+ {id:"SG",name:"Singapore",tier:1,q:"thin",region:null,geo:"SG",cities:[["Singapore",""]],hot:"Analysis only: rich city-state, English shopping, strong e-commerce. No Singapore product signal in this snapshot.",notHot:"Nothing measured — watchlist only for now.",going:"One city = whole country, which makes boosting simple later.",money:"Amazon.sg affiliate route exists; Shopee/Lazada affiliate programs are also big there — verify terms before posting."},
+ {id:"LU",name:"Luxembourg",tier:2,q:"none",region:"EU",geo:"LU",cities:[["Luxembourg City",""],["Esch-sur-Alzette",""],["Differdange",""]],hot:"Honest answer: almost no city product data exists for Luxembourg anywhere public. It is very rich — one of the richest per person in the world — but tiny (about 660,000 people).",notHot:"Everything at city level: no data. The heat grid above shows Luxembourg City as all grey for exactly this reason.",going:"There is no Amazon.lu — Luxembourg shoppers buy from Amazon.de and Amazon.fr. So the DE/FR (EU) signals below are the closest real view.",money:"Use Amazon.de / .fr Associates links — that is where Luxembourg buyers actually check out."},
+ {id:"CH",name:"Switzerland",tier:2,q:"thin",region:null,geo:"CH",cities:[["Zurich",""],["Geneva",""],["Bern",""]],hot:"Watchlist only — no Switzerland product signal in this snapshot.",notHot:"No measured data shown.",going:"Very rich; shoppers use Amazon.de plus local shops (Galaxus).",money:"Brand direct programs usually work better than a Swiss Amazon route — there is no Amazon.ch store."},
+ {id:"NO",name:"Norway",tier:2,q:"thin",region:null,geo:"NO",cities:[["Oslo",""],["Bergen",""],["Trondheim",""]],hot:"Watchlist only — cold-winter beauty analysis fits, unmeasured for Norway.",notHot:"No measured data shown.",going:"Rich, cold, high online shopping — Phase 2 candidate.",money:"No Amazon.no — buyers use Amazon.de/.co.uk and local shops; use brand programs."},
+ {id:"SA",name:"Saudi Arabia",tier:2,q:"none",region:null,geo:"SA",cities:[["Riyadh",""],["Jeddah",""],["Dammam",""]],hot:"No product signal in this snapshot for Saudi Arabia.",notHot:"No measured data shown.",going:"Big, rich, fast-growing online market (Amazon.sa + noon) — needs Arabic content to do properly.",money:"Amazon.sa affiliate route exists; plan Arabic posts before spending there."},
+ {id:"JP",name:"Japan",tier:2,q:"thin",region:null,geo:"JP",cities:[["Tokyo",""],["Osaka",""],["Nagoya",""]],hot:"Watchlist only — K-beauty is regional, but no Japan product signal in this snapshot.",notHot:"No measured data shown.",going:"Huge e-commerce market; needs Japanese language content.",money:"Amazon Associates Japan (.co.jp) — separate account, Japanese posts required."},
+ {id:"SE",name:"Sweden",tier:2,q:"thin",region:null,geo:"SE",cities:[["Stockholm",""],["Gothenburg",""],["Malmö",""]],hot:"Watchlist only — winter beauty analysis fits, unmeasured.",notHot:"No measured data shown.",going:"Amazon.se exists since 2020; rich, cold, online-first shoppers.",money:"Amazon Associates SE (.se) when ready."},
+ {id:"BE",name:"Belgium",tier:2,q:"thin",region:"EU",geo:"BE",cities:[["Brussels",""],["Antwerp",""],["Ghent",""]],hot:"EU signal is the closest view (Amazon.com.be + bol.com). No Belgium-only tracker in this snapshot.",notHot:"No Belgium-only measured data.",going:"Two languages (Dutch/French) — pick one audience per post.",money:"Amazon.com.be affiliate route / bol.com partner program."},
+ {id:"AT",name:"Austria",tier:2,q:"thin",region:"EU",geo:"AT",cities:[["Vienna",""],["Graz",""],["Linz",""]],hot:"Austrian buyers shop Amazon.de — the EU/DE signal is the honest proxy, labelled as such.",notHot:"No Austria-only tracker in this snapshot.",going:"German language posts work for both Germany and Austria.",money:"Use the Amazon.de Associates account."},
+ {id:"PL",name:"Poland",tier:2,q:"thin",region:null,geo:"PL",cities:[["Warsaw",""],["Krakow",""],["Gdansk",""]],hot:"Watchlist only — no Poland product signal in this snapshot (Amazon.pl + Allegro are the big shops).",notHot:"No measured data shown.",going:"Big population, growing online shopping, lower prices than the west — volume market, not high-price market.",money:"Amazon.pl affiliate route exists; Allegro has its own partner program."},
+ {id:"QA",name:"Qatar",tier:3,q:"none",region:null,geo:"QA",cities:[["Doha",""],["Al Rayyan",""]],hot:"Data-thin: no product signal in this snapshot.",notHot:"No measured data — nothing is invented to fill this gap.",going:"Very rich, small population. Watchlist only.",money:"No local Amazon store; buyers use Amazon.ae/.com and local shops — brand programs first."},
+ {id:"KW",name:"Kuwait",tier:3,q:"none",region:null,geo:"KW",cities:[["Kuwait City",""]],hot:"Data-thin: no product signal in this snapshot.",notHot:"No measured data shown.",going:"Rich, small, Instagram-shopping culture — Phase 3 watchlist.",money:"Brand/Instagram-shop routes first; agree rates in writing."},
+ {id:"IS",name:"Iceland",tier:3,q:"none",region:null,geo:"IS",cities:[["Reykjavik",""]],hot:"Data-thin: no product signal in this snapshot.",notHot:"No measured data shown.",going:"Tiny (about 390,000 people), rich, very online — but too small to move first.",money:"Buyers use Amazon.de/.co.uk; use those Associates links."},
+ {id:"DK",name:"Denmark",tier:3,q:"thin",region:null,geo:"DK",cities:[["Copenhagen",""],["Aarhus",""]],hot:"Data-thin: watchlist only in this snapshot.",notHot:"No measured data shown.",going:"Rich, online-first; no Amazon.dk — shoppers use Amazon.de.",money:"Use Amazon.de links or brand programs."},
+ {id:"FI",name:"Finland",tier:3,q:"thin",region:null,geo:"FI",cities:[["Helsinki",""],["Espoo",""]],hot:"Data-thin: watchlist only in this snapshot.",notHot:"No measured data shown.",going:"Cold winters fit the beauty analysis; unmeasured for Finland.",money:"Buyers use Amazon.de/.se; use those links or brand programs."},
+ {id:"NZ",name:"New Zealand",tier:3,q:"thin",region:null,geo:"NZ",cities:[["Auckland",""],["Wellington",""],["Christchurch",""]],hot:"Data-thin: watchlist only; seasons are opposite (summer in December), like Australia.",notHot:"No measured data shown.",going:"English-speaking and rich, but far shipping makes many US links impractical.",money:"Amazon.com.au is the closest store; check shipping before posting any link."}
+];
+var geoState = { country:null, city:null, window:"30d" };
+var QLABEL = { good:["Good data","q-good"], thin:["Thin data","q-thin"], none:["No city data","q-none"] };
+function geoCountryBtn(c){
+  var q = QLABEL[c.q];
+  return '<button class="geo-country" type="button" data-country="' + c.id + '" aria-pressed="false"><span class="gname">' + c.name + ' <span class="qbadge ' + q[1] + '">' + q[0] + '</span></span><span class="gcities">' + c.cities.map(function(x){return x[0];}).join(" · ") + '</span></button>';
+}
+[["geoTier1",1],["geoTier2",2],["geoTier3",3]].forEach(function(pair){
+  document.getElementById(pair[0]).innerHTML = COUNTRIES.filter(function(c){return c.tier===pair[1];}).map(geoCountryBtn).join("");
+});
+function geoSignals(c){
+  if (!c.region) return [];
+  return PRODUCTS.filter(function(p){ return p.regions.indexOf(c.region) !== -1 && (geoState.window === "all" || p.windows.indexOf(geoState.window) !== -1); });
+}
+function renderGeoDetail(){
+  var box = document.getElementById("geoDetail");
+  if (!geoState.country) { box.innerHTML = '<div class="card"><p style="margin:0;font-size:14.5px;color:var(--muted)">👆 Click any country above to open it. Then click a city inside the panel.</p></div>'; return; }
+  var c = COUNTRIES.filter(function(x){return x.id===geoState.country;})[0];
+  var q = QLABEL[c.q];
+  var sigs = geoSignals(c);
+  var city = c.cities.filter(function(x){return x[0]===geoState.city;})[0] || null;
+  var html = '<div class="card" style="border-color:color-mix(in srgb,var(--money) 45%,transparent)">';
+  html += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><h3 style="font-size:20px">' + c.name + '</h3><span class="qbadge ' + q[1] + '">Data quality: ' + q[0] + '</span><span class="tier-lbl">Tier ' + c.tier + '</span></div>';
+  html += '<div class="hotgrid"><div><b>🔥 What is hot</b>' + c.hot + '</div><div><b>🧊 What is NOT hot</b>' + c.notHot + '</div><div><b>🌍 What is going on</b>' + c.going + '</div></div>';
+  html += '<p style="font-size:14px;color:var(--muted);margin:12px 0 0"><b style="color:var(--ink)">💰 Affiliate / money note:</b> ' + c.money + '</p>';
+  html += '<p class="ctl-label" style="margin-top:14px">Cities in ' + c.name + ' — click one</p><div class="city-chips">' + c.cities.map(function(x){ return '<button class="city-chip" type="button" data-city="' + x[0] + '" aria-pressed="' + (geoState.city===x[0] ? "true" : "false") + '">' + x[0] + '</button>'; }).join("") + '</div>';
+  if (city) {
+    var geoCode = city[1] || c.geo;
+    html += '<div style="border-top:1px dashed var(--line);padding-top:12px;margin-top:6px"><h3 style="font-size:17px;margin-bottom:6px">' + city[0] + ' — what we really know</h3>';
+    html += '<p style="font-size:13.5px;color:var(--muted);margin:0 0 8px"><b style="color:var(--ink)">Layer 1 — City = search interest (never sales).</b> These links open Google Trends today for ' + city[0] + ' / ' + c.name + '. Inside Trends you see which places search most — a share of searches, not buyers and not money.</p><div class="city-chips">' + GEO_TERMS.map(function(t){ return '<a class="city-chip" style="text-decoration:none" target="_blank" rel="noopener" href="https://trends.google.com/trends/explore?geo=' + geoCode + '&q=' + encodeURIComponent(t) + '">🔎 ' + t + ' — Trends</a>'; }).join("") + '</div>';
+    html += '<p style="font-size:13.5px;color:var(--muted);margin:10px 0 6px"><b style="color:var(--ink)">Layer 2 — Country = what people buy (' + c.name + ' national signals, window: ' + geoState.window + ').</b> Real tracker signals with source + date. These are national — we never split them into fake ' + city[0] + ' sales.</p>';
+    if (sigs.length) { html += '<ul class="sig-list">' + sigs.map(function(p){ return '<li><b>' + p.name + '</b> — ' + p.signal + ' <span style="color:var(--faint)">Source: ' + p.src + ' · Your pay: ' + money(p.perSale) + '/sale</span></li>'; }).join("") + '</ul>'; }
+    else { html += '<p style="font-size:14px;color:var(--muted);margin:0">No national product signal for ' + c.name + ' in this snapshot and window. That empty space is honest — Phase 2 daily snapshots are how it gets filled with real data, not guesses.</p>'; }
+    html += '</div>';
+  } else {
+    html += '<p style="font-size:13.5px;color:var(--faint);margin:4px 0 0">Pick a city above and this panel expands with its search-interest links and the ' + c.name + ' national buying signals.</p>';
+  }
+  html += '</div>';
+  box.innerHTML = html;
+  box.querySelectorAll("[data-city]").forEach(function(b){ b.addEventListener("click", function(){ geoState.city = b.dataset.city; renderGeoDetail(); }); });
+}
+document.querySelectorAll("#geoTier1 .geo-country, #geoTier2 .geo-country, #geoTier3 .geo-country").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll(".geo-country").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+    geoState.country = b.dataset.country; geoState.city = null; renderGeoDetail();
+    document.getElementById("geoDetail").scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+});
+document.getElementById("geoWindowPills").addEventListener("click", function(e){
+  var btn = e.target.closest("button"); if (!btn) return;
+  this.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+  btn.setAttribute("aria-pressed","true"); geoState.window = btn.dataset.gwindow; renderGeoDetail();
+});
+renderGeoDetail();
+/* Donut — share of tracked signals in our watchlist (NOT market share) */
+(function donut(){
+  var parts = [{label:"US",n:13,color:"var(--money)"},{label:"UK",n:11,color:"var(--rising)"},{label:"EU",n:9,color:"var(--cool)"}];
+  var total = 33, r = 70, circ = 2 * Math.PI * r, off = 0, s = '<svg viewBox="0 0 200 200" width="100%" role="img" aria-label="Donut chart: share of tracked signals in our watchlist — US 39 percent, UK 33 percent, EU 27 percent">';
+  parts.forEach(function(p){ var len = circ * p.n / total; s += '<circle cx="100" cy="100" r="' + r + '" fill="none" stroke="' + p.color + '" stroke-width="30" stroke-dasharray="' + len.toFixed(1) + ' ' + (circ - len).toFixed(1) + '" stroke-dashoffset="' + (-off).toFixed(1) + '" transform="rotate(-90 100 100)"/>'; off += len; });
+  s += '<text x="100" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)">33</text><text x="100" y="116" text-anchor="middle" font-size="11" fill="var(--muted)">signal links</text></svg>';
+  s += '<p style="font-size:13px;color:var(--muted);text-align:center;margin:6px 0 0"><span style="color:var(--money)">●</span> US 13 &nbsp;<span style="color:var(--rising)">●</span> UK 11 &nbsp;<span style="color:var(--cool)">●</span> EU 9</p>';
+  document.getElementById("donutBox").innerHTML = s;
+})();
+
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var ta = document.getElementById("emailOut");
+  var done = function(){ document.getElementById("copyMsg").textContent = "Copied — paste it into your email."; };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand("copy"); done(); }); }
+  else { ta.select(); document.execCommand("copy"); done(); }
+});
+</script>
+<script>
+"use strict";
+/* ===== Living app layer: tabs, ticker, animated dashboard =====
+   Scores: Trend = our reading of the sourced signal (documented on Radar).
+   Money = perSale / 2.88 * 100 (pure maths from price x rate). No invented series. */
+var TREND = { laneige:96, tagry:94, sprayer:92, babykit:89, medicube:88, drawers:86, campsnap:84, ricer:81, cushion:79, needoh:76, bands:74, kettlebell:48, shampoo:31 };
+PRODUCTS.forEach(function(p){ p.trend = TREND[p.id] || 50; p.moneyScore = Math.round(p.perSale / 2.88 * 100); p.priority = Math.round(p.trend * p.moneyScore / 100); });
+var dashQuery = "";
+var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function stripTags(h){ var d = document.createElement("div"); d.innerHTML = h || ""; return d.textContent || ""; }
+function filteredDash(){
+  return PRODUCTS.filter(function(p){
+    var wok = state.window === "all" || p.windows.indexOf(state.window) !== -1;
+    var rok = state.region === "all" || p.regions.indexOf(state.region) !== -1;
+    var qok = !dashQuery || (p.name + " " + (p.brand||"") + " " + p.cat).toLowerCase().indexOf(dashQuery) !== -1;
+    return wok && rok && qok;
+  });
+}
+function countUp(el, target, fmt){
+  if (!el) return;
+  if (reduced || !isFinite(target)) { el.textContent = fmt(target); return; }
+  var start = null, dur = 750;
+  function step(ts){ if (!start) start = ts; var t = Math.min(1, (ts - start) / dur); var v = target * (1 - Math.pow(1 - t, 3)); el.textContent = fmt(v); if (t < 1) requestAnimationFrame(step); else el.textContent = fmt(target); }
+  requestAnimationFrame(step);
+}
+function renderKPIs(list){
+  var countries = (typeof COUNTRIES !== "undefined") ? COUNTRIES.length : 25;
+  var cities = 0; if (typeof COUNTRIES !== "undefined") COUNTRIES.forEach(function(c){ cities += c.cities.length; });
+  var avg = list.length ? list.reduce(function(a,p){ return a + p.rate; }, 0) / list.length : 0;
+  var best = list.length ? Math.max.apply(null, list.map(function(p){ return p.perSale; })) : 0;
+  var vol = list.reduce(function(a,p){ return a + (p.volume || 0); }, 0);
+  var box = document.getElementById("kpiStrip");
+  box.innerHTML =
+    '<div class="kpi"><div class="kn" id="k1">0</div><div class="kl">products in this view (of 13 tracked)</div></div>' +
+    '<div class="kpi"><div class="kn" id="k2">0</div><div class="kl">countries in the explorer</div></div>' +
+    '<div class="kpi"><div class="kn" id="k3">0</div><div class="kl">cities you can open</div></div>' +
+    '<div class="kpi"><div class="kn" id="k4">0%</div><div class="kl">average commission in this view</div></div>' +
+    '<div class="kpi"><div class="kn gold" id="k5">$0</div><div class="kl">best pay per single sale</div></div>' +
+    '<div class="kpi"><div class="kn" id="k6">0</div><div class="kl">est. units / month, summed (estimates only)</div></div>';
+  countUp(document.getElementById("k1"), list.length, function(v){ return String(Math.round(v)); });
+  countUp(document.getElementById("k2"), countries, function(v){ return String(Math.round(v)); });
+  countUp(document.getElementById("k3"), cities, function(v){ return String(Math.round(v)); });
+  countUp(document.getElementById("k4"), avg, function(v){ return v.toFixed(2).replace(/0$/, "") + "%"; });
+  countUp(document.getElementById("k5"), best, function(v){ return "$" + v.toFixed(2); });
+  countUp(document.getElementById("k6"), vol, function(v){ return Math.round(v).toLocaleString("en-US"); });
+}
+var LANES = [
+  { key:"hot", title:"\uD83D\uDD25 HOT NOW", cls:"hot" },
+  { key:"rising", title:"\uD83D\uDCC8 RISING", cls:"rising" },
+  { key:"cooling", title:"\u2744\uFE0F COOLING", cls:"cooling" },
+  { key:"avoid", title:"\u26D4 AVOID", cls:"avoid" }
+];
+function moveArrow(p){
+  if (p.verdict === "hot") return '<span class="move up" title="Signal direction: hot and holding, from the source signal. Not a measured rank change.">\u25B2</span>';
+  if (p.verdict === "rising") return '<span class="move up" title="Signal direction: rising, from the source signal. Not a measured rank change.">\u25B2</span>';
+  return '<span class="move down" title="Signal direction: falling, from the source signal. Not a measured rank change.">\u25BC</span>';
+}
+function renderPriority(list){
+  var ranked = list.slice().sort(function(a,b){ return b.priority - a.priority; });
+  var rankOf = {}; ranked.forEach(function(p,i){ rankOf[p.id] = i + 1; });
+  var board = document.getElementById("priorityBoard");
+  board.innerHTML = LANES.map(function(lane){
+    var items = list.filter(function(p){ return p.verdict === lane.key; }).sort(function(a,b){ return b.priority - a.priority; });
+    var rows = items.length ? items.map(function(p){
+      var brand = p.brand ? p.brand : "Many sellers";
+      return '<button class="lane-row" type="button" data-goto="' + p.id + '"><span class="lr-top"><span class="lr-rank">#' + rankOf[p.id] + '</span><span class="lr-name">' + p.name.split("\u2014")[0].trim() + '</span>' + moveArrow(p) + '</span>' +
+        '<span class="lr-meta" style="display:block">' + brand + ' \u00B7 ' + p.cat + '</span>' +
+        '<span class="lr-nums"><span>' + money(p.price) + '</span><span class="pay">' + money(p.perSale) + ' / sale</span><span style="color:var(--faint)">P ' + p.priority + '</span></span>' +
+        '<span class="scorebar">Trend ' + p.trend + '<span class="track"><span class="fill" style="--w:' + p.trend + '%;background:var(--rising)"></span></span></span>' +
+        '<span class="scorebar">Money ' + p.moneyScore + '<span class="track"><span class="fill" style="--w:' + p.moneyScore + '%;background:var(--money)"></span></span></span></button>';
+    }).join("") : '<p class="lane-empty">Nothing here in this window + market. Try 30 days or All.</p>';
+    return '<div class="lane ' + lane.cls + '"><div class="lane-head"><h3>' + lane.title + '</h3><span class="lane-count">' + items.length + ' product' + (items.length === 1 ? "" : "s") + '</span></div>' + rows + '</div>';
+  }).join("");
+  board.querySelectorAll("[data-goto]").forEach(function(b){
+    b.addEventListener("click", function(){
+      showView("products");
+      openId = b.dataset.goto; render(); applySearch();
+      setTimeout(function(){ var el = grid.querySelector('[data-open="' + openId + '"]'); if (el) el.closest(".p-card").scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"}); }, 60);
+    });
+  });
+}
+function donutSVG(parts, centerTop, centerSub){
+  var total = parts.reduce(function(a,p){ return a + p.n; }, 0);
+  if (!total) return '<p class="vsub" style="text-align:center">No signals in this view.</p>';
+  var r = 70, circ = 2 * Math.PI * r, off = 0, s = '<svg viewBox="0 0 200 200" width="100%" role="img" aria-label="Circle chart">';
+  parts.forEach(function(p){ if (!p.n) return; var len = circ * p.n / total; s += '<circle cx="100" cy="100" r="' + r + '" fill="none" stroke="' + p.color + '" stroke-width="30" stroke-dasharray="' + len.toFixed(1) + ' ' + (circ - len).toFixed(1) + '" stroke-dashoffset="' + (-off).toFixed(1) + '" transform="rotate(-90 100 100)"/>'; off += len; });
+  s += '<text x="100" y="97" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)">' + centerTop + '</text><text x="100" y="117" text-anchor="middle" font-size="11" fill="var(--muted)">' + centerSub + '</text></svg>';
+  return s;
+}
+function gaugeSVG(score, color, label){
+  var r = 52, circ = 2 * Math.PI * r, arc = circ * 0.75, filled = arc * Math.max(0, Math.min(100, score)) / 100;
+  return '<div class="gauge"><svg viewBox="0 0 140 140" width="118" height="118" role="img" aria-label="' + label + ' ' + score + ' of 100">' +
+    '<circle cx="70" cy="70" r="' + r + '" fill="none" stroke="#0a0d14" stroke-width="13" stroke-dasharray="' + arc.toFixed(1) + ' ' + circ.toFixed(1) + '" transform="rotate(135 70 70)" stroke-linecap="round"/>' +
+    '<circle class="gauge-arc" cx="70" cy="70" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="13" stroke-dasharray="' + filled.toFixed(1) + ' ' + circ.toFixed(1) + '" stroke-dashoffset="' + (reduced ? 0 : filled.toFixed(1)) + '" data-filled="' + filled.toFixed(1) + '" transform="rotate(135 70 70)" stroke-linecap="round"/>' +
+    '<text x="70" y="76" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)">' + score + '</text><text x="70" y="94" text-anchor="middle" font-size="10" fill="var(--muted)">of 100</text></svg><div class="gl">' + label + '</div></div>';
+}
+function renderCircles(list){
+  var counts = { US:0, UK:0, EU:0 };
+  list.forEach(function(p){ p.regions.forEach(function(rg){ counts[rg]++; }); });
+  var totalLinks = counts.US + counts.UK + counts.EU;
+  document.getElementById("dashMarketDonut").innerHTML = donutSVG([
+    { n:counts.US, color:"#f5b544" }, { n:counts.UK, color:"#38bdf8" }, { n:counts.EU, color:"#a78bfa" }
+  ], String(totalLinks), "signal links");
+  document.getElementById("dashMarketLegend").innerHTML = totalLinks ? ('<span style="color:var(--money)">\u25CF</span> US ' + counts.US + ' (' + Math.round(counts.US/totalLinks*100) + '%) &nbsp;<span style="color:var(--rising)">\u25CF</span> UK ' + counts.UK + ' (' + Math.round(counts.UK/totalLinks*100) + '%) &nbsp;<span style="color:var(--cool)">\u25CF</span> EU ' + counts.EU + ' (' + Math.round(counts.EU/totalLinks*100) + '%)') : "";
+  var buckets = [ ["Beauty",0,"#ff5d47"], ["Kitchen",0,"#f5b544"], ["Home",0,"#38bdf8"], ["Fitness",0,"#34d399"], ["Tech & gifts",0,"#a78bfa"], ["Baby & care",0,"#f472b6"] ];
+  list.forEach(function(p){
+    var c = (p.cat + " " + p.name).toLowerCase();
+    if (c.indexOf("beaut") !== -1 || c.indexOf("lip") !== -1 || c.indexOf("skincare") !== -1 || c.indexOf("mask") !== -1) buckets[0][1]++;
+    else if (c.indexOf("kitchen") !== -1) buckets[1][1]++;
+    else if (c.indexOf("home") !== -1 || c.indexOf("organisation") !== -1 || c.indexOf("comfort") !== -1) buckets[2][1]++;
+    else if (c.indexOf("fitness") !== -1 || c.indexOf("sports") !== -1) buckets[3][1]++;
+    else if (c.indexOf("baby") !== -1 || c.indexOf("health") !== -1) buckets[5][1]++;
+    else buckets[4][1]++;
+  });
+  document.getElementById("dashCatDonut").innerHTML = donutSVG(buckets.map(function(b){ return { n:b[1], color:b[2] }; }), String(list.length), "products");
+  document.getElementById("dashCatLegend").innerHTML = buckets.filter(function(b){ return b[1]; }).map(function(b){ return '<span style="color:' + b[2] + '">\u25CF</span> ' + b[0] + ' ' + b[1]; }).join(" &nbsp;");
+  var top = list.slice().sort(function(a,b){ return b.priority - a.priority; })[0];
+  var gb = document.getElementById("gaugeBox");
+  if (!top) { gb.innerHTML = '<p class="vsub" style="text-align:center">No product in this view.</p>'; return; }
+  gb.innerHTML = '<div class="gauge-row">' + gaugeSVG(top.trend, "var(--rising)", "Trend Score") + gaugeSVG(top.moneyScore, "var(--money)", "Money Score") + '</div>' +
+    '<p class="top-pick"><b>' + top.name + '</b><br>' + money(top.price) + ' \u00B7 ' + money(top.perSale) + ' / sale \u00B7 ' + money0(top.per100) + ' / 100 sales \u00B7 Priority <b>' + top.priority + '</b></p>';
+  animateGauges(gb);
+}
+function animateGauges(scope){
+  (scope || document).querySelectorAll(".gauge-arc").forEach(function(a){
+    var f = parseFloat(a.getAttribute("data-filled") || "0");
+    a.style.strokeDashoffset = reduced ? "0" : String(f);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ a.style.strokeDashoffset = "0"; }); });
+  });
+}
+function barRows(rows, max, colorFn, fmt){
+  if (!rows.length) return '<p class="vsub">Nothing with a published figure in this view \u2014 never guessed.</p>';
+  return rows.map(function(r){
+    var pct = Math.max(3, Math.round(r.v / max * 100));
+    return '<div class="bar-row"><span class="bl">' + r.label + '</span><span class="bt"><span class="bf" style="--w:' + pct + '%;background:' + colorFn(r) + ';display:block"></span></span><span class="bv">' + fmt(r.v) + '</span></div>';
+  }).join("");
+}
+function renderCharts(list){
+  var volRows = list.filter(function(p){ return p.volume; }).sort(function(a,b){ return b.volume - a.volume; }).map(function(p){ return { label:(SHORT[p.id] || p.name.split("\u2014")[0].trim()), v:p.volume, p:p }; });
+  var vmax = volRows.length ? volRows[0].v : 1;
+  document.getElementById("dashVolumeChart").innerHTML = barRows(volRows, vmax, function(){ return "var(--money)"; }, function(v){ return v.toLocaleString("en-US"); });
+  var earnRows = list.slice().sort(function(a,b){ return b.per100 - a.per100; }).slice(0, 8).map(function(p){ return { label:(SHORT[p.id] || p.name.split("\u2014")[0].trim()), v:p.per100, p:p }; });
+  var emax = earnRows.length ? earnRows[0].v : 1;
+  document.getElementById("dashEarnChart").innerHTML = barRows(earnRows, emax, function(r){ return r.p.verdict === "avoid" || r.p.verdict === "cooling" ? "var(--cool)" : "var(--good)"; }, function(v){ return "$" + Math.round(v); });
+}
+var HEAT = [
+  ["New York", [["Strong","h-strong","Analysis: cold winter + biggest US shopping city. Beauty, kitchen and gift signals all fit. Not a sales number."],["Strong","h-strong","Analysis: holiday cooking + big home-cooking audience fits the ricer and sprayer signals. Not sales."],["Medium","h-mid","Analysis: desk-comfort fits office workers; organisation is weaker than LA. Not sales."],["Medium","h-mid","Analysis: gym + commute city; January fitness peak applies. Not sales."],["Strong","h-strong","Analysis: creative, gift-led city; camera and earbuds fit. Not sales."]]],
+  ["Los Angeles", [["Strong","h-strong","Analysis: K-beauty and social video start here. Not sales."],["Medium","h-mid","Analysis: home-cooking audience, smaller holiday-cooking push than cold cities. Not sales."],["Strong","h-strong","Analysis: small-apartment organisation videos film well here. Not sales."],["Strong","h-strong","Analysis: home-workout culture is strong all year. Not sales."],["Strong","h-strong","Analysis: photo and creator city; camera fits best here. Not sales."]]],
+  ["London", [["Strong","h-strong","Analysis: same cold winter as New York; lip and skin care fit. Not sales."],["Strong","h-strong","Analysis: Christmas cooking season matches the US pattern. Not sales."],["Medium","h-mid","Analysis: comfort and tidy-home fit, medium strength. Not sales."],["Medium","h-mid","Analysis: January fitness applies; smaller signal than LA. Not sales."],["Medium","h-mid","Analysis: gift season fits; camera wave started in the US. Not sales."]]],
+  ["Toronto", [["Strong","h-strong","Analysis: very cold winters; dry-air lip care fits strongly. Not sales."],["Medium","h-mid","Analysis: holiday cooking fits; no Canada-only tracker, so medium. Not sales."],["Medium","h-mid","Analysis: winter comfort fits. Not sales."],["Weak","h-weak","Analysis: fitness signal is US/UK-led; Canada unmeasured, so weak. Not sales."],["Medium","h-mid","Analysis: big-city gifting fits. Not sales."]]],
+  ["Sydney", [["Medium","h-mid","Analysis: K-beauty travels; December is summer, so winter angle fails. Not sales."],["Weak","h-weak","Analysis: no holiday-winter cooking push in summer. Not sales."],["Strong","h-strong","Analysis: organisation + summer home reset fits. Not sales."],["Medium","h-mid","Analysis: summer fitness angle, not January resolutions. Not sales."],["Medium","h-mid","Analysis: gifting fits; shipping distance is the risk. Not sales."]]],
+  ["Dubai", [["Strong","h-strong","Analysis: high-spending beauty and social shopping. Not sales."],["No data","h-none","No signal to judge this cell. Grey is the honest answer."],["Weak","h-weak","Analysis: thin home signal in this snapshot. Not sales."],["No data","h-none","No signal to judge this cell. Grey is the honest answer."],["Medium","h-mid","Analysis: premium gifting fits high spend per buyer. Not sales."]]],
+  ["Luxembourg City", [["No data","h-none","Almost no city product data exists for Luxembourg anywhere public. Grey is honest."],["No data","h-none","No data. Luxembourg shoppers buy via Amazon.de / .fr \u2014 see the Cities view."],["No data","h-none","No data at city level."],["No data","h-none","No data at city level."],["No data","h-none","No data at city level."]]]
+];
+function renderHeat(){
+  var cats = ["Beauty","Kitchen","Home","Fitness","Tech & gifts"];
+  var h = '<div class="heat-grid"><span></span>' + cats.map(function(c){ return '<span class="heat-h">' + c + '</span>'; }).join("");
+  HEAT.forEach(function(row){
+    h += '<span class="heat-city">' + row[0] + '</span>' + row[1].map(function(cell){
+      return '<button type="button" class="heat-cell ' + cell[1] + '" data-tip="' + cell[2].replace(/"/g, "&quot;") + '" aria-label="' + row[0] + ' ' + cell[0] + '. ' + cell[2].replace(/"/g, "&quot;") + '">' + cell[0] + '</button>';
+    }).join("");
+  });
+  h += '</div>';
+  document.getElementById("dashHeat").innerHTML = h;
+}
+function renderTicker(){
+  var top = PRODUCTS.slice().sort(function(a,b){ return b.trend - a.trend; }).slice(0, 8);
+  var items = top.map(function(p){
+    var arrow = (p.verdict === "cooling" || p.verdict === "avoid") ? '<span class="down">\u25BC</span>' : '<span class="up">\u25B2</span>';
+    return '<span>' + arrow + ' <b>' + p.name.split("\u2014")[0].trim() + '</b> \u00B7 ' + stripTags(p.signal).slice(0, 90) + ' \u00B7 ' + p.src + '</span>';
+  }).join("");
+  document.getElementById("tickerTrack").innerHTML = items + items;
+}
+function renderDash(){
+  var list = filteredDash();
+  renderKPIs(list); renderPriority(list); renderCircles(list); renderCharts(list);
+  var radar = document.getElementById("view-radar");
+  radar.classList.remove("in");
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ radar.classList.add("in"); }); });
+}
+function applySearch(){
+  if (!dashQuery) { grid.querySelectorAll(".p-card").forEach(function(c){ c.style.display = ""; }); return; }
+  grid.querySelectorAll(".p-card").forEach(function(c){
+    c.style.display = c.textContent.toLowerCase().indexOf(dashQuery) !== -1 ? "" : "none";
+  });
+}
+/* ---- move existing sections into tab views (no content lost) ---- */
+function moveInto(sectionId, viewId){
+  var sec = document.querySelector('section[aria-labelledby="' + sectionId + '"]');
+  var slot = document.querySelector('#' + viewId + ' [data-slot]');
+  if (sec && slot) slot.appendChild(sec);
+}
+moveInto("chartH", "view-radar");
+moveInto("cityH", "view-cities"); moveInto("geoH", "view-cities");
+moveInto("prodH", "view-products");
+moveInto("mathH", "view-money"); moveInto("calcH", "view-money"); moveInto("boostH", "view-money");
+moveInto("rateH", "view-companies"); moveInto("mailH", "view-companies");
+moveInto("simH", "view-method"); moveInto("apiH", "view-method"); moveInto("predH", "view-method"); moveInto("howH", "view-method"); moveInto("srcH", "view-method");
+(function(){
+  var slot = document.querySelector('#view-method [data-slot]');
+  var idea = document.querySelector(".idea"), plan = document.querySelector(".plan");
+  if (slot) {
+    var intro = document.createElement("section");
+    intro.innerHTML = '<div class="sec-head"><h2>Your idea, in full</h2></div><p class="sec-sub">Moved here from the old front page so the Radar stays a clean dashboard. Nothing was deleted.</p>';
+    if (idea) intro.appendChild(idea); if (plan) intro.appendChild(plan);
+    slot.insertBefore(intro, slot.firstChild);
+  }
+  var heroStats = document.querySelector(".hero .stats"); if (heroStats) heroStats.remove();
+  var hero = document.querySelector(".hero"); if (hero) hero.remove();
+})();
+/* ---- nav switching ---- */
+function showView(name){
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-" + name); });
+  document.querySelectorAll(".navbtn").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.view === name ? "true" : "false"); });
+  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  if (name === "radar") renderDash();
+}
+document.querySelectorAll(".navbtn").forEach(function(b){ b.addEventListener("click", function(){ showView(b.dataset.view); }); });
+/* ---- search + filter sync ---- */
+document.getElementById("searchInput").addEventListener("input", function(e){
+  dashQuery = e.target.value.trim().toLowerCase();
+  renderDash(); applySearch();
+});
+["windowPills", "regionPills"].forEach(function(id){
+  document.getElementById(id).addEventListener("click", function(){ setTimeout(function(){ renderDash(); applySearch(); }, 0); });
+});
+document.getElementById("sortSel").addEventListener("change", function(){ setTimeout(applySearch, 0); });
+var geoPills = document.getElementById("geoWindowPills");
+if (geoPills) geoPills.addEventListener("click", function(){ setTimeout(renderDash, 0); });
+renderHeat(); renderTicker(); renderDash();
+</script>
+
+<script>
+fetch('data.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){
+  if(!d||!d.label)return;
+  var els=document.querySelectorAll('*');
+  for(var i=0;i<els.length;i++){var e=els[i];
+    if(e.children.length===0&&/Data as of/.test(e.textContent)){e.textContent=e.textContent.replace(/Data as of[^·]*/,'Data as of '+d.label.replace('Data as of ','')+' ');}}
+}).catch(function(){});
+</script>
+</body>
+</html>
