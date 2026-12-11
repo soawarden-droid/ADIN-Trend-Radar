@@ -482,7 +482,7 @@
     </div>
     <div class="side-card hide-m">
       <b>Your watchlist cities</b>
-      <div class="side-cities"><span>New York</span><span>Los Angeles</span><span>London</span><span>Toronto</span><span>Sydney</span><span>Dubai</span></div>
+      <div class="side-cities"><span>New York</span><span>Los Angeles</span><span>London</span><span>Toronto</span><span>Sydney</span><span>Dubai</span><span>Berlin</span><span>Luxembourg City</span></div>
       <p style="margin:8px 0 0">Big, rich, English-shopping cities. A $10–$40 product is small money there — small pay × many sales is the whole game.</p>
     </div>
   </aside>
@@ -534,7 +534,12 @@
     <div class="ticker" aria-label="Top movers ticker"><span class="ticker-label">TOP MOVERS</span><div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div></div>
 
     <div class="view active" id="view-radar">
-      <div class="kpis" id="kpiStrip"></div>
+      <div class="card" style="margin-bottom:14px;border-color:color-mix(in srgb,var(--money) 55%,transparent)">
+      <h2 style="font-size:19px;margin-bottom:6px">How to use this radar — 5 simple steps</h2>
+      <p style="font-size:14.5px;color:var(--muted);margin:0"><b style="color:var(--ink)">1. Pick a country</b> (Cities tab) — start Tier 1: US, UK, Germany. Rich + real data. &nbsp;<b style="color:var(--ink)">2. See what is hot there</b> — the panel shows hot / not hot / buying power / products that fit. &nbsp;<b style="color:var(--ink)">3. Pick ONE product</b> from the Priority board below — HOT NOW lane first. &nbsp;<b style="color:var(--ink)">4. Check the money math</b> on its card: price × commission % = your pay per sale; ×100 = pay per 100 sales. Small pay needs big volume. &nbsp;<b style="color:var(--ink)">5. Decide:</b> post it free first (no boost), watch clicks, only boost later if the math in the Money tab says yes.</p>
+      <p style="font-size:13px;color:var(--faint);margin:8px 0 0">Coverage now: <b style="color:var(--ink)">30 countries · 86 cities</b> in the Geography Explorer (Cities tab) — including Germany, Luxembourg and Russia (Russia = blocked by sanctions, shown honestly, do not target). City = search interest, country = buying signals. Never fake city sales.</p>
+    </div>
+    <div class="kpis" id="kpiStrip"></div>
       <h2 class="dash-h">Priority board — most important first</h2>
       <p class="dash-sub">Ranked inside each lane by <b style="color:var(--ink)">Priority = Trend Score × Money Score</b>. Trend Score (0–100) is our reading of the source signal — verdict + signal strength. Money Score is pure maths: your pay per sale ÷ $2.88 (the best pay here) × 100. Arrows show the signal direction from the source — <b style="color:var(--ink)">not</b> a measured rank history; we have no daily history yet (that is Phase 2). Tap any product to open its full card in Products.</p>
       <div class="lanes" id="priorityBoard"></div>
@@ -602,7 +607,7 @@
   </section>
 
   <section aria-labelledby="geoH">
-    <div class="sec-head"><h2 id="geoH">Geography Explorer — click a country, then click a city</h2></div>
+    <div class="sec-head"><h2 id="geoH">Geography Explorer — 30 countries, 86 cities: click a country, then a city</h2></div>
     <p class="sec-sub">This is Phase 1 of the big version you asked for. Simple steps: <b style="color:var(--ink)">1. Click a country.</b> It opens. <b style="color:var(--ink)">2. Click a city inside it.</b> The panel shows you what we really know for that city — and what we do not know. No fake city sales, ever.</p>
     <div class="truth-banner"><b>The truth, in one line:</b> City = what people <b>search for</b>. Country = what people <b>buy</b> (rank / badge). <b>Nobody outside the retailer knows city sales.</b> Any website that shows you exact city sales for Amazon products is guessing or inventing. We never do that here.</div>
 
@@ -617,11 +622,11 @@
       <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0"><b style="color:var(--ink)">Honest note on history:</b> our own observed history starts when daily snapshots start — that is <b style="color:var(--ink)">Phase 2</b>, not yet running. This page is one snapshot (11 Dec 2026). For “past” before today we use the dated sources on each product card (for example AMZScout November 2026 estimates). We do not pretend we watched these products every day last month — Phase 2 is what will build that real day-by-day history.</p>
     </div>
 
-    <p class="ctl-label" style="margin-top:18px">Tier 1 — Best data · big rich markets we track first</p>
+    <p class="ctl-label" style="margin-top:18px">Tier 1 — START HERE · best data, big rich markets (US, UK, Germany…)</p>
     <div class="geo-grid" id="geoTier1"></div>
-    <p class="ctl-label" style="margin-top:18px">Tier 2 — Rich, worth watching · thinner country data</p>
+    <p class="ctl-label" style="margin-top:18px">Tier 2 — Rich, worth watching (Luxembourg, Switzerland, Norway, Korea…)</p>
     <div class="geo-grid" id="geoTier2"></div>
-    <p class="ctl-label" style="margin-top:18px">Tier 3 — Data-thin · honest gaps, watchlist only</p>
+    <p class="ctl-label" style="margin-top:18px">Tier 3 — Watchlist only · thin data or blocked (Russia = sanctions-blocked)</p>
     <div class="geo-grid" id="geoTier3"></div>
 
     <div id="geoDetail" class="geo-detail" aria-live="polite"></div>
@@ -1253,10 +1258,18 @@ var COUNTRIES = [
  {id:"IS",name:"Iceland",tier:3,q:"none",region:null,geo:"IS",cities:[["Reykjavik",""]],hot:"Data-thin: no product signal in this snapshot.",notHot:"No measured data shown.",going:"Tiny (about 390,000 people), rich, very online — but too small to move first.",money:"Buyers use Amazon.de/.co.uk; use those Associates links."},
  {id:"DK",name:"Denmark",tier:3,q:"thin",region:null,geo:"DK",cities:[["Copenhagen",""],["Aarhus",""]],hot:"Data-thin: watchlist only in this snapshot.",notHot:"No measured data shown.",going:"Rich, online-first; no Amazon.dk — shoppers use Amazon.de.",money:"Use Amazon.de links or brand programs."},
  {id:"FI",name:"Finland",tier:3,q:"thin",region:null,geo:"FI",cities:[["Helsinki",""],["Espoo",""]],hot:"Data-thin: watchlist only in this snapshot.",notHot:"No measured data shown.",going:"Cold winters fit the beauty analysis; unmeasured for Finland.",money:"Buyers use Amazon.de/.se; use those links or brand programs."},
- {id:"NZ",name:"New Zealand",tier:3,q:"thin",region:null,geo:"NZ",cities:[["Auckland",""],["Wellington",""],["Christchurch",""]],hot:"Data-thin: watchlist only; seasons are opposite (summer in December), like Australia.",notHot:"No measured data shown.",going:"English-speaking and rich, but far shipping makes many US links impractical.",money:"Amazon.com.au is the closest store; check shipping before posting any link."}
+ {id:"NZ",name:"New Zealand",tier:3,q:"thin",region:null,geo:"NZ",cities:[["Auckland",""],["Wellington",""],["Christchurch",""]],hot:"Data-thin: watchlist only; seasons are opposite (summer in December), like Australia.",notHot:"No measured data shown.",going:"English-speaking and rich, but far shipping makes many US links impractical.",money:"Amazon.com.au is the closest store; check shipping before posting any link."},
+ {id:"KR",name:"South Korea",tier:2,q:"thin",region:null,geo:"KR",cities:[["Seoul",""],["Busan",""],["Incheon",""]],hot:"Home of K-beauty: Laneige and Medicube are Korean brands, so beauty fit is real — but no Korea product signal in this snapshot.",notHot:"No measured Korea data shown. Coupang, not Amazon, is the big shop.",going:"Rich, very online, beauty-obsessed. Korean language posts needed to do it properly.",money:"Coupang Partners affiliate route; brand direct programs for K-beauty. Verify terms before posting."},
+ {id:"ES",name:"Spain",tier:2,q:"thin",region:"EU",geo:"ES",cities:[["Madrid",""],["Barcelona",""],["Valencia",""]],hot:"EU signal covers Spain (Amazon.es). Beauty, home and kitchen products carry over.",notHot:"No Spain-only tracker in this snapshot.",going:"Big EU market; Spanish language posts needed.",money:"Amazon Associates ES (.es). Label affiliate links (EU rules)."},
+ {id:"IT",name:"Italy",tier:2,q:"thin",region:"EU",geo:"IT",cities:[["Milan",""],["Rome",""],["Naples",""]],hot:"EU signal covers Italy (Amazon.it). Kitchen and beauty fit Italian shopping culture — analysis, not measured.",notHot:"No Italy-only tracker in this snapshot.",going:"Big EU market; Italian language posts needed.",money:"Amazon Associates IT (.it). Label affiliate links (EU rules)."},
+ {id:"HK",name:"Hong Kong",tier:3,q:"none",region:null,geo:"HK",cities:[["Hong Kong",""]],hot:"Data-thin: no product signal in this snapshot. Rich city, English shopping, strong beauty retail — analysis only.",notHot:"No measured data shown.",going:"One city market; buyers use HKTVmall, Amazon.com and brand shops.",money:"Brand direct programs first; check shipping to Hong Kong before posting any link."},
+ {id:"RU",name:"Russia — BLOCKED, do not target",tier:3,q:"none",region:null,geo:"RU",cities:[["Moscow",""],["St Petersburg",""]],hot:"Shown only so you see the honest answer: Russia is big, but for you it is BLOCKED. Amazon suspended retail shipments to Russia (Amazon, Mar 2022) and Meta ad targeting of Russia has been paused since Mar 2022. Sanctions and payment blocks mean affiliate money cannot move normally.",notHot:"Everything for earning: no Amazon route, no Meta boost route, payment rails restricted. We never try to go around sanctions — that is illegal and can kill your accounts.",going:"Watchlist only. If sanctions and platforms ever reopen legally, we re-check then. Until that day: spend zero time and zero money here.",money:"No affiliate route we can recommend. Do not target Russia. Source: aboutamazon.com Russia update; Meta ad pause reported Mar 2022."}
+
 ];
 var geoState = { country:null, city:null, window:"30d" };
 var QLABEL = { good:["Good data","q-good"], thin:["Thin data","q-thin"], none:["No city data","q-none"] };
+var POWER = {US:"~$90k",GB:"~$66k",DE:"~$74k",CA:"~$67k",AU:"~$69k",AE:"~$86k",FR:"~$58k",IE:"~$155k",NL:"~$87k",SG:"~$164k",LU:"~$157k",CH:"~$102k",NO:"~$111k",SA:"~$71k",JP:"~$57k",SE:"~$74k",BE:"~$72k",AT:"~$76k",PL:"~$50k",QA:"~$129k",KW:"~$52k",IS:"~$83k",DK:"~$86k",FI:"~$62k",NZ:"~$54k",KR:"~$62k",ES:"~$54k",IT:"~$60k",HK:"~$77k",RU:"~$48k (blocked market)"};
+var FIT = {US:"Laneige, Medicube, sprayer, earbuds",GB:"Laneige, Medicube, cozy home",DE:"Beauty, home organisation, kitchen",CA:"Laneige, cozy home, bands",AU:"Home organisation, K-beauty, summer picks",AE:"K-beauty, gifts",FR:"Beauty, home",IE:"Laneige, cozy home",NL:"Beauty, home organisation",SG:"K-beauty, tech gifts",LU:"Beauty, home (via Amazon.de/.fr)",CH:"Beauty, home (via Amazon.de)",NO:"Laneige, cozy home",SA:"Beauty, home (Arabic posts)",JP:"K-beauty (Japanese posts)",SE:"Laneige, cozy home",BE:"Beauty, home",AT:"Beauty, home (German posts)",PL:"Kitchen, home (volume prices)",QA:"Beauty, gifts (brand programs)",KW:"Beauty (Instagram shops)",IS:"Cozy home, beauty",DK:"Home, beauty",FI:"Laneige, cozy home",NZ:"Home organisation, summer picks",KR:"K-beauty (Coupang)",ES:"Beauty, kitchen, home",IT:"Kitchen, beauty",HK:"Beauty, tech gifts",RU:"None — blocked, do not target"};
 function geoCountryBtn(c){
   var q = QLABEL[c.q];
   return '<button class="geo-country" type="button" data-country="' + c.id + '" aria-pressed="false"><span class="gname">' + c.name + ' <span class="qbadge ' + q[1] + '">' + q[0] + '</span></span><span class="gcities">' + c.cities.map(function(x){return x[0];}).join(" · ") + '</span></button>';
@@ -1278,7 +1291,9 @@ function renderGeoDetail(){
   var html = '<div class="card" style="border-color:color-mix(in srgb,var(--money) 45%,transparent)">';
   html += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><h3 style="font-size:20px">' + c.name + '</h3><span class="qbadge ' + q[1] + '">Data quality: ' + q[0] + '</span><span class="tier-lbl">Tier ' + c.tier + '</span></div>';
   html += '<div class="hotgrid"><div><b>🔥 What is hot</b>' + c.hot + '</div><div><b>🧊 What is NOT hot</b>' + c.notHot + '</div><div><b>🌍 What is going on</b>' + c.going + '</div></div>';
-  html += '<p style="font-size:14px;color:var(--muted);margin:12px 0 0"><b style="color:var(--ink)">💰 Affiliate / money note:</b> ' + c.money + '</p>';
+  html += '<p style="font-size:14px;color:var(--muted);margin:12px 0 0"><b style="color:var(--ink)">💪 Buying power:</b> GDP per person (PPP, 2025 estimate) ' + (POWER[c.id]||"—") + ' — higher = a $10–$40 product feels smaller. Source: IMF World Economic Outlook 2025 estimates.</p>';
+  html += '<p style="font-size:14px;color:var(--muted);margin:8px 0 0"><b style="color:var(--ink)">🎯 Radar products that fit here (analysis):</b> ' + (FIT[c.id]||"—") + '</p>';
+  html += '<p style="font-size:14px;color:var(--muted);margin:8px 0 0"><b style="color:var(--ink)">💰 Affiliate / money note:</b> ' + c.money + '</p>';
   html += '<p class="ctl-label" style="margin-top:14px">Cities in ' + c.name + ' — click one</p><div class="city-chips">' + c.cities.map(function(x){ return '<button class="city-chip" type="button" data-city="' + x[0] + '" aria-pressed="' + (geoState.city===x[0] ? "true" : "false") + '">' + x[0] + '</button>'; }).join("") + '</div>';
   if (city) {
     var geoCode = city[1] || c.geo;

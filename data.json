@@ -1,1 +1,26 @@
-{"date":"2026-12-11","label":"Data as of 11 Dec 2026","products_tracked":13,"markets":["US","UK","EU"],"note":"Day 1 baseline from researched dataset on the site (13 products, sources+dates shown). Daily observed snapshots accumulate from 2026-12-12; windows become observed change as snapshots build."}
+{
+ "date": "2026-12-11",
+ "label": "Data as of 11 Dec 2026",
+ "products_tracked": 13,
+ "countries_tracked": 30,
+ "cities_tracked": 86,
+ "markets": [
+  "US",
+  "UK",
+  "EU",
+  "DE",
+  "LU",
+  "CA",
+  "AU",
+  "AE",
+  "SG",
+  "KR",
+  "ES",
+  "IT",
+  "HK"
+ ],
+ "blocked_markets": [
+  "RU \u2014 sanctions/platform blocked, do not target"
+ ],
+ "note": "Day 1 baseline. Geography expanded 11 Dec 2026: 30 countries incl Germany, Luxembourg, South Korea, Spain, Italy, Hong Kong; Russia shown as blocked. Daily snapshots from 2026-12-12."
+}
