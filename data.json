@@ -1,26 +1,10 @@
 {
- "date": "2026-12-11",
- "label": "Data as of 11 Dec 2026",
- "products_tracked": 13,
+ "date": "2026-12-12",
+ "label": "Data as of 12 Dec 2026",
+ "products_tracked": 15,
  "countries_tracked": 30,
  "cities_tracked": 86,
- "markets": [
-  "US",
-  "UK",
-  "EU",
-  "DE",
-  "LU",
-  "CA",
-  "AU",
-  "AE",
-  "SG",
-  "KR",
-  "ES",
-  "IT",
-  "HK"
- ],
- "blocked_markets": [
-  "RU \u2014 sanctions/platform blocked, do not target"
- ],
- "note": "Day 1 baseline. Geography expanded 11 Dec 2026: 30 countries incl Germany, Luxembourg, South Korea, Spain, Italy, Hong Kong; Russia shown as blocked. Daily snapshots from 2026-12-12."
+ "markets": ["US","UK","EU","DE","LU","CA","AU","AE","SG","KR","ES","IT","HK"],
+ "blocked_markets": ["RU — sanctions/platform blocked, do not target"],
+ "note": "Day 2 snapshot, 12 Dec 2026. 15 products (2 new: Nex Playground and KODAK Dock Plus, TokConnect estimates updated 10 Dec 2026, open affiliate commission 20% and 10%). Camp Snap $69.99 (10 Dec), Laneige $24 and #4-5 in Lip Care (10 Dec), Medicube $23 / 268.5K sold cumulative on TikTok Shop, potato ricer 50,000+ bought badge on leading listing. AMZScout estimates unchanged since 12 Nov 2026 for cushion/kettlebell/baby kit/drawers — recorded as no fresh signal, never guessed. Daily snapshots in backend; observed change only where same measure recorded on both days."
 }
