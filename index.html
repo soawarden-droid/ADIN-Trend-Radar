@@ -1591,5 +1591,402 @@ fetch('data.json?t='+Date.now()).then(function(r){return r.json()}).then(functio
     if(e.children.length===0&&/Data as of/.test(e.textContent)){e.textContent=e.textContent.replace(/Data as of[^·]*/,'Data as of '+d.label.replace('Data as of ','')+' ');}}
 }).catch(function(){});
 </script>
+<!-- ===== UPGRADE 2026-12-12: Decision Studio ===== -->
+<style>
+  .best-move{position:relative;overflow:hidden;border-radius:20px;padding:22px;margin:0 0 16px;
+    background:linear-gradient(135deg,#1a1408 0%,#141926 55%,#0e1a24 100%);
+    border:1px solid color-mix(in srgb,var(--money) 55%,transparent);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .best-move::after{content:"";position:absolute;inset:-40% -10% auto auto;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle,color-mix(in srgb,var(--money) 26%,transparent),transparent 68%);pointer-events:none}
+  .bm-kicker{font:700 11.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--money)}
+  .bm-title{font-size:clamp(24px,4.4vw,38px);font-weight:900;letter-spacing:-.02em;margin:6px 0 4px;max-width:760px}
+  .bm-sub{color:var(--muted);font-size:15px;max-width:760px;margin:0}
+  .bm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;position:relative;z-index:1}
+  .bm-cell{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .bm-cell .n{font-family:"IBM Plex Mono",monospace;font-size:clamp(18px,2.6vw,25px);font-weight:600;color:var(--money)}
+  .bm-cell .l{font-size:12px;color:var(--muted);margin-top:2px}
+  .bm-action{margin-top:14px;background:color-mix(in srgb,var(--good) 12%,transparent);border:1px solid color-mix(in srgb,var(--good) 45%,transparent);
+    border-radius:14px;padding:13px 16px;font-size:15px;position:relative;z-index:1}
+  .bm-note{font-size:12.5px;color:var(--faint);margin-top:10px;position:relative;z-index:1}
+  @media(max-width:700px){.bm-grid{grid-template-columns:1fr 1fr}.best-move{padding:18px 16px}}
+  .studio{margin:0 0 18px}
+  .studio-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 12px}
+  .studio-tools select{width:auto;min-width:180px}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+  table.studio-tbl{width:100%;border-collapse:collapse;min-width:820px;font-size:14px}
+  .studio-tbl th{text-align:left;font:700 11.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);
+    padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .studio-tbl td{padding:12px 14px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent);vertical-align:top}
+  .studio-tbl tr:last-child td{border-bottom:none}
+  .studio-tbl tr:hover td{background:rgba(255,255,255,.025)}
+  .pay-big{font-family:"IBM Plex Mono",monospace;font-size:18px;font-weight:600;color:var(--money);white-space:nowrap}
+  .heat{display:inline-block;padding:3px 10px;border-radius:999px;font:700 11px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+  .heat-hot{background:color-mix(in srgb,var(--hot) 16%,transparent);color:var(--hot)}
+  .heat-rising{background:color-mix(in srgb,var(--rising) 16%,transparent);color:var(--rising)}
+  .heat-cooling{background:color-mix(in srgb,var(--cool) 16%,transparent);color:var(--cool)}
+  .heat-avoid{background:rgba(255,255,255,.08);color:var(--muted)}
+  .diff{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .hook{font-size:13px;color:var(--muted);max-width:300px}
+  .star-btn{background:none;border:1px solid var(--line);border-radius:10px;color:var(--faint);cursor:pointer;
+    font-size:17px;line-height:1;padding:7px 10px;min-height:2.25rem}
+  .star-btn[aria-pressed="true"]{color:var(--money);border-color:color-mix(in srgb,var(--money) 60%,transparent);
+    background:color-mix(in srgb,var(--money) 12%,transparent)}
+  .cmp-box{width:20px;height:20px;accent-color:var(--money);cursor:pointer}
+  .compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  @media(max-width:800px){.compare-grid{grid-template-columns:1fr}}
+  .cmp-card{background:var(--panel2);border:1px solid color-mix(in srgb,var(--money) 40%,transparent);border-radius:16px;padding:16px}
+  .cmp-card h3{font-size:16px;margin-bottom:8px}
+  .cmp-row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:5px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 60%,transparent)}
+  .cmp-row:last-child{border-bottom:none}
+  .cmp-row b{font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .empty-state{border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted);font-size:14.5px;margin-top:14px}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
+  @media(max-width:800px){.calc-grid{grid-template-columns:1fr}}
+  .calc-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+  .calc-card h3{font-size:18px;margin-bottom:4px}
+  .calc-card .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font:600 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:5px}
+  .field input,.field select{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);
+    border-radius:11px;padding:10px 12px;font:500 15px Inter,sans-serif}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .verdict-box{border-radius:14px;padding:14px 16px;font-size:15px;margin-top:6px}
+  .verdict-win{background:color-mix(in srgb,var(--good) 13%,transparent);border:1px solid color-mix(in srgb,var(--good) 50%,transparent)}
+  .verdict-lose{background:color-mix(in srgb,var(--hot) 12%,transparent);border:1px solid color-mix(in srgb,var(--hot) 50%,transparent)}
+  .verdict-mid{background:color-mix(in srgb,var(--money) 12%,transparent);border:1px solid color-mix(in srgb,var(--money) 50%,transparent)}
+  .goal-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;
+    border-bottom:1px dashed color-mix(in srgb,var(--line) 60%,transparent);font-size:14.5px}
+  .goal-row:last-child{border-bottom:none}
+  .goal-row b{font-family:"IBM Plex Mono",monospace;color:var(--money);font-size:16px}
+  .road-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .road-list li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:13px 16px;font-size:14.5px}
+  .road-list input{width:21px;height:21px;flex:none;margin-top:1px;accent-color:var(--good);cursor:pointer}
+  .road-list .done-txt{color:var(--faint);text-decoration:line-through}
+  .road-step{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--money);display:block;margin-bottom:2px}
+  .rank-bar{height:8px;border-radius:99px;background:var(--chip);overflow:hidden;min-width:90px}
+  .rank-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--rising),var(--money))}
+  .note-input{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;
+    padding:8px 10px;font:400 13.5px Inter,sans-serif;margin-top:8px}
+  @media (prefers-reduced-motion:reduce){.best-move::after{display:none}}
+</style>
+<script>
+(function(){
+  "use strict";
+  if (typeof PRODUCTS === "undefined") return;
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var fmt = function(n){ return "$" + (Math.round(n*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); };
+
+  var HOOKS = {
+    campsnap:{d:"Easy",h:"“No screen. No apps. Just photos like 1999.” Film the click, then the photo reveal."},
+    cushion:{d:"Easy",h:"“8 hours at a desk destroyed my back. Day 1 with this.” Before/after sitting test."},
+    kettlebell:{d:"Hard — skip",h:"Beginner trap: heavy returns. Do not start here."},
+    babykit:{d:"Easy",h:"“The baby-shower gift every new parent actually uses.” Open the kit, show each tool."},
+    ricer:{d:"Easy",h:"“Restaurant mash in 10 seconds.” Steam + press close-up. Christmas table angle."},
+    bands:{d:"Easy",h:"“January body, living-room gym.” 3 exercises, 15 seconds each."},
+    tagry:{d:"Medium",h:"“I lost my AirPods. These cost $36.” Battery test + sound reaction."},
+    drawers:{d:"Easy",h:"Messy vanity → clear drawers in one cut. Before/after sells itself."},
+    laneige:{d:"Easy",h:"“Dry winter lips? One night.” Morning reveal close-up."},
+    medicube:{d:"Easy",h:"“Watch the mask change colour.” It films itself — just hold the camera."},
+    sprayer:{d:"Easy",h:"“Air-fryer oil, zero mess.” Spray slow-motion over fries."},
+    needoh:{d:"Medium",h:"“The squishy everyone is hunting.” Restock hunt story + squeeze test."},
+    shampoo:{d:"Skip — cooling",h:"Falling trend, 1% pay. Spend your time on rising products."},
+    nexplayground:{d:"Medium",h:"“Kids jump, the game jumps.” Living-room family play, big energy."},
+    kodakdock:{d:"Easy",h:"“Phone photo → real print in 60 seconds.” Gift reveal for grandparents."}
+  };
+  function hook(p){ return HOOKS[p.id] || {d:"Medium",h:"Show the problem, then the product fixing it in 15 seconds."}; }
+  function heatScore(p){ return {hot:100,rising:75,cooling:30,avoid:10}[p.verdict] || 50; }
+  function priority(p){
+    var vol = p.volume ? Math.min(30, Math.log10(p.volume)*6) : 8;
+    return heatScore(p)*0.45 + Math.min(45, p.perSale*1.4) + vol;
+  }
+
+  /* ---------- Today's Best Move ---------- */
+  var ranked = PRODUCTS.slice().sort(function(a,b){ return priority(b)-priority(a); });
+  var best = ranked[0];
+  var easyStart = PRODUCTS.filter(function(p){return p.id==="campsnap";})[0] || ranked[1];
+  var radar = $("#view-radar");
+  if (radar && best) {
+    var bm = document.createElement("div");
+    bm.className = "best-move";
+    bm.setAttribute("aria-label","Today's best move");
+    bm.innerHTML =
+      '<div class="bm-kicker">★ Today\'s Best Move — do this one thing</div>' +
+      '<div class="bm-title">' + esc(best.name) + '</div>' +
+      '<p class="bm-sub">One product. One country: <b style="color:var(--ink)">United States</b>. ' +
+      'Chosen by heat + pay per sale + buying volume from today\'s data — not a guess, and not a promise anyone buys.</p>' +
+      '<div class="bm-grid">' +
+        '<div class="bm-cell"><div class="n">' + fmt(best.perSale) + '</div><div class="l">your pay per sale (' + fmt(best.price) + ' × ' + best.rate + '%)</div></div>' +
+        '<div class="bm-cell"><div class="n">' + Math.ceil(100/best.perSale) + ' sales</div><div class="l">to reach your first $100</div></div>' +
+        '<div class="bm-cell"><div class="n">' + fmt(best.per100) + '</div><div class="l">pay per 100 sales</div></div>' +
+        '<div class="bm-cell"><div class="n">' + esc(hook(best).d) + '</div><div class="l">difficulty for a beginner</div></div>' +
+      '</div>' +
+      '<div class="bm-action"><b>Exact next action:</b> get your affiliate link approved for this product, then post ONE free video today. Hook: <i>' + esc(hook(best).h) + '</i> Write “affiliate link — I may earn a commission” on the post. No boost yet.</div>' +
+      '<p class="bm-note">Easiest first door is still <b style="color:var(--ink)">' + esc(easyStart.name) + '</b> via Impact / Camp Snap Ambassadors (~10% ≈ $7/sale on the brand program — the ' + fmt(easyStart.perSale) + ' above is the Amazon rate). Pipe first: Payoneer test + Azizi Bank USD/SWIFT questions, then submit. Russia stays blocked — never target it.</p>';
+    radar.insertBefore(bm, radar.firstChild);
+  }
+
+  /* ---------- Decision Studio: sort / compare / watchlist ---------- */
+  var store = {
+    get:function(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+    set:function(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  };
+  var stars = store.get("radar-stars",{});
+  var notes = store.get("radar-notes",{});
+  var compare = [];
+
+  if (radar) {
+    var studio = document.createElement("section");
+    studio.className = "studio";
+    studio.setAttribute("aria-labelledby","studioH");
+    studio.innerHTML =
+      '<div class="sec-head"><h2 id="studioH">Decision Studio — choose like a pro</h2></div>' +
+      '<p class="sec-sub">Every product, one table. Big gold number = your pay per sale. Star ★ to save to your watchlist (saved on this device). Tick Compare on up to 3 products to see them side by side.</p>' +
+      '<div class="studio-tools">' +
+        '<label class="ctl-label" for="studioSort" style="margin:0">Sort by</label>' +
+        '<select id="studioSort">' +
+          '<option value="priority">Best overall first</option>' +
+          '<option value="persale">Pay per sale — highest</option>' +
+          '<option value="heat">Heat — hottest first</option>' +
+          '<option value="priceAsc">Price — lowest first</option>' +
+          '<option value="priceDesc">Price — highest first</option>' +
+          '<option value="volume">Buying volume — highest</option>' +
+        '</select>' +
+        '<button class="pill" id="studioStarred" aria-pressed="false" type="button">★ Watchlist only</button>' +
+        '<span class="result-count" id="studioCount" aria-live="polite"></span>' +
+      '</div>' +
+      '<div class="tbl-wrap"><table class="studio-tbl"><thead><tr>' +
+      '<th scope="col">★</th><th scope="col">Product</th><th scope="col">Heat</th><th scope="col">Price</th>' +
+      '<th scope="col">You earn / sale</th><th scope="col">Sales to $100</th><th scope="col">Difficulty</th>' +
+      '<th scope="col">One video hook</th><th scope="col">Compare</th></tr></thead>' +
+      '<tbody id="studioBody"></tbody></table></div>' +
+      '<div id="compareBox"></div>' +
+      '<div id="watchNotes"></div>';
+    var board = radar.querySelector(".lanes");
+    if (board && board.parentNode) board.parentNode.insertBefore(studio, board.nextSibling);
+    else radar.appendChild(studio);
+
+    var starredOnly = false;
+    function sortedProducts(){
+      var mode = $("#studioSort").value;
+      var list = PRODUCTS.slice();
+      if (starredOnly) list = list.filter(function(p){ return stars[p.id]; });
+      var by = {
+        priority:function(a,b){return priority(b)-priority(a);},
+        persale:function(a,b){return b.perSale-a.perSale;},
+        heat:function(a,b){return heatScore(b)-heatScore(a) || b.perSale-a.perSale;},
+        priceAsc:function(a,b){return a.price-b.price;},
+        priceDesc:function(a,b){return b.price-a.price;},
+        volume:function(a,b){return (b.volume||0)-(a.volume||0);}
+      };
+      return list.sort(by[mode] || by.priority);
+    }
+    function renderStudio(){
+      var list = sortedProducts();
+      $("#studioCount").textContent = list.length + " of " + PRODUCTS.length + " products";
+      var body = $("#studioBody");
+      if (!list.length) {
+        body.innerHTML = '<tr><td colspan="9"><div class="empty-state">No starred products yet. Tap ★ on any product to build your watchlist.</div></td></tr>';
+      } else {
+        body.innerHTML = list.map(function(p){
+          var hk = hook(p);
+          return '<tr>' +
+            '<td><button class="star-btn" type="button" data-star="' + p.id + '" aria-pressed="' + (!!stars[p.id]) + '" aria-label="Star ' + esc(p.name) + '">★</button></td>' +
+            '<td><b>' + esc(p.name) + '</b><div class="diff">' + esc(p.cat) + ' · ' + esc(p.regions.join(" / ")) + '</div></td>' +
+            '<td><span class="heat heat-' + p.verdict + '">' + p.verdict + '</span></td>' +
+            '<td class="mono">' + fmt(p.price) + '<div class="diff">' + p.rate + '% commission</div></td>' +
+            '<td><span class="pay-big">' + fmt(p.perSale) + '</span><div class="diff">' + fmt(p.per100) + ' per 100 sales</div></td>' +
+            '<td class="mono">' + Math.ceil(100/p.perSale) + '</td>' +
+            '<td class="diff">' + esc(hk.d) + '</td>' +
+            '<td class="hook">' + esc(hk.h) + '</td>' +
+            '<td><input class="cmp-box" type="checkbox" data-cmp="' + p.id + '" ' + (compare.indexOf(p.id)>-1?"checked":"") + ' aria-label="Compare ' + esc(p.name) + '"></td>' +
+          '</tr>';
+        }).join("");
+      }
+      body.querySelectorAll("[data-star]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var id = b.dataset.star;
+          if (stars[id]) delete stars[id]; else stars[id] = true;
+          store.set("radar-stars", stars); renderStudio();
+        });
+      });
+      body.querySelectorAll("[data-cmp]").forEach(function(c){
+        c.addEventListener("change", function(){
+          var id = c.dataset.cmp;
+          if (c.checked) { if (compare.length>=3) compare.shift(); compare.push(id); }
+          else compare = compare.filter(function(x){return x!==id;});
+          renderStudio();
+        });
+      });
+      renderCompare(); renderNotes();
+    }
+    function renderCompare(){
+      var box = $("#compareBox");
+      var sel = compare.map(function(id){ return PRODUCTS.filter(function(p){return p.id===id;})[0]; }).filter(Boolean);
+      if (sel.length < 2) { box.innerHTML = sel.length===1 ? '<div class="empty-state">Tick one more product to compare side by side.</div>' : ""; return; }
+      box.innerHTML = '<h3 style="margin:18px 0 4px;font-size:18px">Side by side</h3><div class="compare-grid">' + sel.map(function(p){
+        return '<div class="cmp-card"><h3>' + esc(p.name) + '</h3>' +
+          '<div class="cmp-row"><span>Heat</span><span class="heat heat-' + p.verdict + '">' + p.verdict + '</span></div>' +
+          '<div class="cmp-row"><span>Price</span><b>' + fmt(p.price) + '</b></div>' +
+          '<div class="cmp-row"><span>Commission</span><b>' + p.rate + '%</b></div>' +
+          '<div class="cmp-row"><span>You earn / sale</span><b style="color:var(--money)">' + fmt(p.perSale) + '</b></div>' +
+          '<div class="cmp-row"><span>Per 100 sales</span><b>' + fmt(p.per100) + '</b></div>' +
+          '<div class="cmp-row"><span>Sales to $100</span><b>' + Math.ceil(100/p.perSale) + '</b></div>' +
+          '<div class="cmp-row"><span>Sales to $1,000</span><b>' + Math.ceil(1000/p.perSale) + '</b></div>' +
+          '<div class="cmp-row"><span>Difficulty</span><b>' + esc(hook(p).d) + '</b></div>' +
+          '<p class="hook" style="margin:10px 0 0">' + esc(hook(p).h) + '</p></div>';
+      }).join("") + '</div>';
+    }
+    function renderNotes(){
+      var box = $("#watchNotes");
+      var sel = PRODUCTS.filter(function(p){ return stars[p.id]; });
+      if (!sel.length) { box.innerHTML = ""; return; }
+      box.innerHTML = '<h3 style="margin:18px 0 4px;font-size:18px">★ Your watchlist notes</h3>' +
+        '<p class="sec-sub" style="margin-bottom:10px">Saved on this device only. Write your plan per product.</p>' +
+        sel.map(function(p){
+          return '<div class="cmp-card" style="margin-bottom:10px"><b>' + esc(p.name) + '</b> · <span style="color:var(--money)" class="mono">' + fmt(p.perSale) + '/sale</span>' +
+            '<input class="note-input" data-note="' + p.id + '" placeholder="Your note… e.g. apply Friday, film hook 1" value="' + esc(notes[p.id]||"") + '" aria-label="Note for ' + esc(p.name) + '"></div>';
+        }).join("");
+      box.querySelectorAll("[data-note]").forEach(function(inp){
+        inp.addEventListener("input", function(){ notes[inp.dataset.note] = inp.value; store.set("radar-notes", notes); });
+      });
+    }
+    $("#studioSort").addEventListener("change", renderStudio);
+    $("#studioStarred").addEventListener("click", function(){
+      starredOnly = !starredOnly;
+      this.setAttribute("aria-pressed", String(starredOnly));
+      renderStudio();
+    });
+    renderStudio();
+  }
+
+  /* ---------- Money calculator + Boost checker (Money tab, top) ---------- */
+  var moneyView = $("#view-money");
+  if (moneyView) {
+    var opts = PRODUCTS.slice().sort(function(a,b){return b.perSale-a.perSale;})
+      .map(function(p){ return '<option value="' + p.id + '">' + esc(p.name) + ' — ' + fmt(p.perSale) + '/sale</option>'; }).join("");
+    var calc = document.createElement("div");
+    calc.innerHTML =
+      '<div class="sec-head"><h2>Money tools — decide with numbers</h2></div>' +
+      '<p class="sec-sub">Pure maths on today\'s prices and commission rates. A calculation, never a promise anyone buys.</p>' +
+      '<div class="calc-grid">' +
+        '<div class="calc-card"><h3>💰 Sales-to-goal calculator</h3><p class="sub">Pick a product. See how many sales reach each goal.</p>' +
+          '<div class="field"><label for="calcProduct">Product</label><select id="calcProduct">' + opts + '</select></div>' +
+          '<div class="field-row"><div class="field"><label for="calcPrice">Price ($)</label><input id="calcPrice" type="number" min="0" step="0.01" inputmode="decimal"></div>' +
+          '<div class="field"><label for="calcRate">Commission (%)</label><input id="calcRate" type="number" min="0" step="0.1" inputmode="decimal"></div></div>' +
+          '<div id="calcOut" aria-live="polite"></div></div>' +
+        '<div class="calc-card"><h3>🚀 Boost break-even checker</h3><p class="sub">Before you pay Meta one dollar, run this. Honest verdict, no hype.</p>' +
+          '<div class="field"><label for="boostProduct">Product</label><select id="boostProduct">' + opts + '</select></div>' +
+          '<div class="field-row"><div class="field"><label for="boostSpend">Boost budget ($)</label><input id="boostSpend" type="number" min="0" step="1" value="35" inputmode="decimal"></div>' +
+          '<div class="field"><label for="boostCpc">Cost per click ($)</label><input id="boostCpc" type="number" min="0.01" step="0.05" value="0.60" inputmode="decimal"></div></div>' +
+          '<div class="field"><label for="boostConv">Buy rate — of 100 clicks, how many buy? (%)</label><input id="boostConv" type="number" min="0" step="0.5" value="2" inputmode="decimal"></div>' +
+          '<div id="boostOut" aria-live="polite"></div></div>' +
+      '</div>';
+    var slot = moneyView.querySelector("[data-slot]");
+    if (slot) slot.insertBefore(calc, slot.firstChild); else moneyView.appendChild(calc);
+
+    function prodById(id){ return PRODUCTS.filter(function(p){return p.id===id;})[0]; }
+    function runCalc(){
+      var price = parseFloat($("#calcPrice").value)||0, rate = parseFloat($("#calcRate").value)||0;
+      var per = price*rate/100, out = $("#calcOut");
+      if (per<=0) { out.innerHTML = '<div class="verdict-box verdict-mid">Enter a price and commission above zero.</div>'; return; }
+      out.innerHTML =
+        '<div class="goal-row"><span>You earn per sale</span><b>' + fmt(per) + '</b></div>' +
+        '<div class="goal-row"><span>Sales to first $10</span><b>' + Math.ceil(10/per) + '</b></div>' +
+        '<div class="goal-row"><span>Sales to $100</span><b>' + Math.ceil(100/per) + '</b></div>' +
+        '<div class="goal-row"><span>Sales to $1,000</span><b>' + Math.ceil(1000/per) + '</b></div>' +
+        '<div class="goal-row"><span>100 sales pay you</span><b>' + fmt(per*100) + '</b></div>';
+    }
+    function syncCalc(){ var p = prodById($("#calcProduct").value); if(p){ $("#calcPrice").value=p.price; $("#calcRate").value=p.rate; } runCalc(); }
+    function runBoost(){
+      var p = prodById($("#boostProduct").value); if(!p) return;
+      var spend = parseFloat($("#boostSpend").value)||0, cpc = parseFloat($("#boostCpc").value)||0.6,
+          conv = (parseFloat($("#boostConv").value)||0)/100;
+      var clicks = cpc>0 ? spend/cpc : 0, sales = clicks*conv, earn = sales*p.perSale, profit = earn-spend;
+      var needSales = p.perSale>0 ? spend/p.perSale : 0;
+      var needConv = clicks>0 ? needSales/clicks*100 : 0;
+      var cls = profit>0 ? "verdict-win" : (profit>-spend*0.35 ? "verdict-mid" : "verdict-lose");
+      var word = profit>0 ? "✅ Maths says profit — still test small first." :
+                 (profit>-spend*0.35 ? "⚠️ Close. Risky. Free posts first, boost only a proven post." :
+                  "🛑 Maths says you lose. Do NOT boost this yet — post free first.");
+      $("#boostOut").innerHTML =
+        '<div class="goal-row"><span>Clicks you buy</span><b>' + Math.floor(clicks) + '</b></div>' +
+        '<div class="goal-row"><span>Expected sales</span><b>' + sales.toFixed(1) + '</b></div>' +
+        '<div class="goal-row"><span>Commission earned</span><b>' + fmt(earn) + '</b></div>' +
+        '<div class="goal-row"><span>Profit / loss</span><b style="color:' + (profit>=0?"var(--good)":"var(--hot)") + '">' + fmt(profit) + '</b></div>' +
+        '<div class="goal-row"><span>Sales needed to break even</span><b>' + needSales.toFixed(1) + ' (' + needConv.toFixed(1) + '% buy rate)</b></div>' +
+        '<div class="verdict-box ' + cls + '">' + word + '<div style="font-size:13px;color:var(--muted);margin-top:4px">Cold clicks usually buy at 1–3%. Never boost a direct Amazon link — paid-ad sales pay $0.</div></div>';
+    }
+    $("#calcProduct").addEventListener("change", syncCalc);
+    ["calcPrice","calcRate"].forEach(function(id){ $("#"+id).addEventListener("input", runCalc); });
+    $("#boostProduct").addEventListener("change", runBoost);
+    ["boostSpend","boostCpc","boostConv"].forEach(function(id){ $("#"+id).addEventListener("input", runBoost); });
+    syncCalc(); runBoost();
+  }
+
+  /* ---------- Country quick-rank (Cities tab, top) ---------- */
+  var citiesView = $("#view-cities");
+  if (citiesView && typeof COUNTRIES !== "undefined") {
+    var powerNum = function(id){ var v = (typeof POWER!=="undefined" && POWER[id]) || ""; var m = String(v).replace(/[^0-9.]/g,""); return parseFloat(m)||0; };
+    var rows = COUNTRIES.slice().sort(function(a,b){
+      var tierW = function(c){ return c.id==="RU" ? 99 : c.tier; };
+      return tierW(a)-tierW(b) || powerNum(b.id)-powerNum(a.id);
+    });
+    var maxP = Math.max.apply(null, rows.map(function(c){return powerNum(c.id);})) || 1;
+    var rank = document.createElement("section");
+    rank.setAttribute("aria-labelledby","rankH");
+    rank.innerHTML =
+      '<div class="sec-head"><h2 id="rankH">Country quick-rank — where to start</h2></div>' +
+      '<p class="sec-sub">Start-here countries first, then buying power (GDP per person, PPP 2025 estimate, IMF). Higher = a $10–$40 product feels smaller. Russia is blocked — shown last, never target it.</p>' +
+      '<div class="tbl-wrap"><table class="studio-tbl" style="min-width:640px"><thead><tr><th scope="col">#</th><th scope="col">Country</th><th scope="col">Start?</th><th scope="col">Buying power</th><th scope="col"></th><th scope="col">Products that fit (analysis)</th></tr></thead><tbody>' +
+      rows.map(function(c,i){
+        var start = c.id==="RU" ? '<span class="heat heat-avoid">Blocked</span>' :
+                    c.tier===1 ? '<span class="heat heat-hot">Start here</span>' :
+                    c.tier===2 ? '<span class="heat heat-rising">Later</span>' :
+                                 '<span class="heat heat-cooling">Watch</span>';
+        return '<tr><td class="mono">' + (i+1) + '</td><td><b>' + esc(c.name) + '</b><div class="diff">' + c.cities.length + ' cities tracked</div></td>' +
+          '<td>' + start + '</td><td class="mono">' + esc((typeof POWER!=="undefined"&&POWER[c.id])||"—") + '</td>' +
+          '<td><div class="rank-bar" aria-hidden="true"><i style="width:' + Math.round(powerNum(c.id)/maxP*100) + '%"></i></div></td>' +
+          '<td class="hook">' + esc((typeof FIT!=="undefined"&&FIT[c.id])||"—") + '</td></tr>';
+      }).join("") +
+      '</tbody></table></div>';
+    var cslot = citiesView.querySelector("[data-slot]");
+    if (cslot) cslot.insertBefore(rank, cslot.firstChild); else citiesView.appendChild(rank);
+  }
+
+  /* ---------- Affiliate road checklist (Companies tab, top) ---------- */
+  var compView = $("#view-companies");
+  if (compView) {
+    var steps = [
+      ["Step 1 · Pipe first","Payoneer signup test with real name, real ID, real address. Screenshot only the result. No VPN, no fake address — that freezes money."],
+      ["Step 2 · Bank door","Ask Azizi Bank the 6 questions: USD account? Receive from US/EU companies? Exact name + account + SWIFT AZBAAFKA? Intermediary bank? Fees + days? Min/max? Get answers in writing."],
+      ["Step 3 · First program","Join Impact (free, $10 minimum) and apply for Camp Snap. Also apply Camp Snap Ambassadors (ShopMy ~10% ≈ $7/sale). You approve drafts before anything is sent."],
+      ["Step 4 · Your pages","Create TikTok + Instagram + YouTube Shorts, same name everywhere. Bio = your radar link. Zero followers is fine."],
+      ["Step 5 · First posts","Post 3 free videos a day for ONE product. Use the hook on its card in Decision Studio. First 2 seconds must grab."],
+      ["Step 6 · Honest label","Every post: “affiliate link — I may earn a commission.” Law in US/UK/EU, and it builds trust."],
+      ["Step 7 · Boost rule","No boost until a free post proves clicks and sales. Run the Boost checker in the Money tab before spending one dollar."]
+    ];
+    var done = store.get("radar-road",{});
+    var road = document.createElement("section");
+    road.setAttribute("aria-labelledby","roadH");
+    road.innerHTML =
+      '<div class="sec-head"><h2 id="roadH">Your affiliate road — tick as you go</h2></div>' +
+      '<p class="sec-sub">Pipe first, then water: payment door opens before you earn. Ticks save on this device.</p>' +
+      '<ul class="road-list">' + steps.map(function(s,i){
+        return '<li><input type="checkbox" data-road="' + i + '" ' + (done[i]?"checked":"") + ' aria-label="' + esc(s[0]) + '">' +
+          '<span class="' + (done[i]?"done-txt":"") + '"><span class="road-step">' + esc(s[0]) + '</span>' + esc(s[1]) + '</span></li>';
+      }).join("") + '</ul>';
+    var mslot = compView.querySelector("[data-slot]");
+    if (mslot) mslot.insertBefore(road, mslot.firstChild); else compView.appendChild(road);
+    road.querySelectorAll("[data-road]").forEach(function(c){
+      c.addEventListener("change", function(){
+        done[c.dataset.road] = c.checked; store.set("radar-road", done);
+        c.nextElementSibling.classList.toggle("done-txt", c.checked);
+      });
+    });
+  }
+})();
+</script>
 </body>
 </html>
