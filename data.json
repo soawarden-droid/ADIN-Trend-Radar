@@ -1,6 +1,6 @@
 {
- "date": "2026-12-13",
- "label": "Data as of 13 Dec 2026",
+ "date": "2026-12-14",
+ "label": "Data as of 14 Dec 2026",
  "products_tracked": 16,
  "countries_tracked": 30,
  "cities_tracked": 86,
@@ -22,5 +22,5 @@
  "blocked_markets": [
   "RU — sanctions/platform blocked, do not target"
  ],
- "note": "Day 3 snapshot, 13 Dec 2026. 16 products (1 new: BEDLORE Bamboo Mattress Topper, #2 TikTok Shop US, est. $4.99M/143K units 30d to 10 Dec, 18% open commission = $6.27/sale at $34.81 avg). TokConnect updated 12 Dec 2026: Nex Playground still #1 est. $12.17M/54,436 units 30d to 10 Dec, 20% = $44.71/sale; KODAK Dock Plus #2 -> #3 est. $4.48M/36K, 10% = $12.58/sale. Estimates labelled, overlapping 30-day windows are not daily sales. Camp Snap $69.99 (11 Dec), Laneige $24 (12 Dec), Medicube cumulative sold 268.5K -> 270.3K on later crawl, NeeDoh 363 restocks/24h to 12 Dec. AMZScout estimates unchanged since 12 Nov 2026 for cushion/kettlebell/baby kit/drawers - no fresh signal, never guessed. RU blocked."
+ "note": "Day 4 snapshot, 14 Dec 2026. 16 products, no new product (TokConnect still updated 12 Dec 2026, 30 days to 10 Dec: Nex Playground #1 est. $12.17M/54,436 units, 20% = $44.71/sale; BEDLORE #2 est. $4.99M/143K, 18% = $6.27/sale; KODAK Dock Plus #3 est. $4.48M/36K, 10% = $12.58/sale - estimates labelled, unchanged). Fresh: NeeDoh restocks 363 -> 180 in consecutive 24h TYPA windows to 13 Dec 20:55 EST; TrendPlain sprayer #25 in Amazon Kitchen & Dining 13 Dec (ParseShelf), tracked price conflict $9.99 vs $8.99 elsewhere; baby shampoo tracker updated 8 Dec score 37/100, median $18.30. Camp Snap $69.99, Laneige $24, TAGRY $35.99, ricer $24.99, bands $22.07 all rechecked 13 Dec unchanged. AMZScout estimates unchanged since 12 Nov 2026 - no fresh signal, never guessed. RU blocked."
 }
