@@ -1,6 +1,6 @@
 {
- "date": "2026-12-17",
- "label": "Data as of 17 Dec 2026",
+ "date": "2026-12-18",
+ "label": "Data as of 18 Dec 2026",
  "products_tracked": 16,
  "countries_tracked": 30,
  "cities_tracked": 86,
@@ -22,5 +22,5 @@
  "blocked_markets": [
   "RU — sanctions/platform blocked, do not target"
  ],
- "note": "Day 7 snapshot, 17 Dec 2026. 16 products, no new product. Fresh: TrendPlain sprayer rank #33 -> #31 in Amazon Kitchen & Dining 15->16 Dec (ParseShelf), tracked price $9.99 checked 16 Dec 10:28 EST; TAGRY rank #66 -> #68, $35.99; NeeDoh restocks 313 -> 263 in consecutive 24h TYPA windows to 16 Dec 20:18 EST, Schylling direct orders paused for high demand. Camp Snap $69.99 maker store, ricer $24.99 and bands $22.07 checked 16 Dec, Laneige $24 variant (Berry $31.20 conflict noted, no fresher Amazon check). TokConnect still updated 15 Dec, 30 days to 13 Dec: Nex Playground #1 est. $13.45M/60,924 units, avg $220.77, 20% = $44.15/sale; BEDLORE #3 est. $4.85M/140K, 13% = $4.49/sale; KODAK Dock Plus #4 est. $4.6M/35K, 10% = $13.29/sale; Medicube gel mask #46 est. $1.47M/77K, 16% - estimates labelled, no fresh window. AMZScout estimates unchanged since 12 Nov 2026, baby shampoo tracker unchanged since 8 Dec (re-read $19.47/#55/2 listings, values differ, no trend claimed) - never guessed. RU blocked."
+ "note": "Day 8 snapshot, 18 Dec 2026. 16 products, no new product. Fresh: NeeDoh restocks 263 -> 856 in consecutive 24h TYPA windows to 17 Dec 17:44 EST, Claire's drop Sat 19 Dec reported; TrendPlain sprayer rank #31 -> #32 in Amazon Kitchen & Dining 16->17 Dec (ParseShelf), price $9.99 flat; TAGRY rank #68 -> #67, $35.99 checked 17 Dec. Camp Snap $69.99 maker store crawled 18 Dec, ricer $24.99 and bands $22.07 checked 17 Dec, Laneige Berry $24 checked 17 Dec ($31.20 tracked variant conflict noted). TokConnect still updated 15 Dec, 30 days to 13 Dec: Nex Playground #1 est. $13.45M/60,924 units, avg $220.77, 20% = $44.15/sale; BEDLORE #3 est. $4.85M/140K, 13% = $4.49/sale; KODAK Dock Plus #4 est. $4.6M/35K, 10% = $13.29/sale; Medicube gel mask #46 est. $1.47M/77K, 16% - estimates labelled, no fresh window. AMZScout estimates unchanged since 12 Nov 2026, baby shampoo tracker unchanged since 8 Dec - never guessed. RU blocked."
 }
