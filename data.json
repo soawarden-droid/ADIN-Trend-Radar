@@ -1,6 +1,6 @@
 {
- "date": "2026-12-20",
- "label": "Data as of 20 Dec 2026",
+ "date": "2026-12-21",
+ "label": "Data as of 21 Dec 2026",
  "products_tracked": 16,
  "countries_tracked": 30,
  "cities_tracked": 86,
@@ -22,5 +22,5 @@
  "blocked_markets": [
   "RU — sanctions/platform blocked, do not target"
  ],
- "note": "Day 10 snapshot, 20 Dec 2026. 16 products, no new product. Fresh: NeeDoh restocks 602 -> 717 in consecutive 24h TYPA windows to 19 Dec 18:27 EST; sprayer rank #30 -> #31 in Amazon Kitchen & Dining 18->19 Dec (ParseShelf), price $9.99 flat; Laneige $24.00 flat, #36 -> #40 Skin Care 18->19 Dec; TAGRY rank #67 (17 Dec) -> #71 (19 Dec), $35.99. RapidTok updated 19 Dec, 30 days to 17 Dec (estimates, different estimator than TokConnect): Nex Playground still #1 est. $14.9M/62.2K units, avg $239, 20% last published = $47.80/sale; KODAK Dock Plus #6 est. $5M/31.4K, avg $160, 10% = $16.00/sale; BEDLORE #10 est. $4.6M/127.6K, avg $35.99, 13% = $4.68/sale. Medicube gel mask no fresh window (TokConnect 15 Dec to 13 Dec, not in RapidTok top 50). Camp Snap $69.99, ricer $24.99 and bands $22.07 checked 19 Dec. AMZScout estimates unchanged since 12 Nov 2026, baby shampoo tracker unchanged since 8 Dec - never guessed. RU blocked."
+ "note": "Day 11 snapshot, 21 Dec 2026. 16 products, no new product. Fresh: NeeDoh restocks 717 -> 429 in consecutive 24h TYPA windows to 20 Dec 18:28 EST; sprayer rank #31 -> #32 Kitchen & Dining 19->20 Dec (ParseShelf), $9.99 flat, utensils #10 -> #9; Laneige Personal Care #48 -> #45 and Beauty #68 -> #62 on 20 Dec (recorded $31.20 on those lists vs $24.00 Skin Care 19 Dec, variant/list difference possible, not guessed); TAGRY #71 -> #82 Electronics 19->20 Dec, $35.99. TokConnect week 12-18 Dec (estimates): Nex #3 electronics est. $809K/3.5K avg $228.51 -25%, 20% = $45.70/sale, plus UK #1 est. GBP3.71M/21,320 in 30d to 18 Dec; KODAK #2 electronics est. $857K/5.6K avg $153.03 -19%, 10% = $15.30/sale; BEDLORE #2 furniture est. $461K/14K avg $33.10 +4%, 13% = $4.30/sale. Medicube gel mask no fresh exact-product window (shop total only). Camp Snap $69.99 and ricer $24.99 checked 20 Dec; bands no fresh check beyond 19 Dec. AMZScout unchanged since 12 Nov 2026, baby shampoo tracker unchanged since 8 Dec - never guessed. RU blocked."
 }
