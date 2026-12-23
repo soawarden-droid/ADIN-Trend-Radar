@@ -1,6 +1,6 @@
 {
- "date": "2026-12-22",
- "label": "Data as of 22 Dec 2026",
+ "date": "2026-12-23",
+ "label": "Data as of 23 Dec 2026",
  "products_tracked": 16,
  "countries_tracked": 30,
  "cities_tracked": 86,
@@ -22,5 +22,5 @@
  "blocked_markets": [
   "RU — sanctions/platform blocked, do not target"
  ],
- "note": "Day 12 snapshot, 22 Dec 2026. 16 products, no new product. Fresh: NeeDoh restocks 429 -> 477 in consecutive 24h TYPA windows to 21 Dec 21:04 EST; Laneige Personal Care #45 -> #44, Beauty #62 -> #60, Skin Care #36 on 21 Dec (ParseShelf), $31.20; TAGRY #82 -> #78 Electronics 20->21 Dec, $35.99; sprayer Kitchen & Dining #32 flat, Utensils #9 -> #10, $9.99. Medicube gel mask fresh exact window: TokConnect week 12-18 Dec #40 skincare est. $75K/3.5K avg $21.13 -14%, 16% = $3.38/sale (estimates). Camp Snap $69.99, ricer $24.99 checked 21 Dec, bands $22.07 checked 20 Dec (#5 Resistance Bands then). Nex/KODAK/BEDLORE same TokConnect week 12-18 Dec, no newer window. AMZScout unchanged since 12 Nov 2026; baby shampoo tracker stamp still 8 Dec but score 54/best #49 on re-read - never guessed. RU blocked."
+ "note": "Day 13 snapshot, 23 Dec 2026. 16 products, no new product. Fresh: NeeDoh restocks 477 -> 785 in consecutive 24h TYPA windows to 22 Dec 20:56 EST; Laneige recorded price $31.20 -> $24.00 on 22 Dec, Personal Care #44 -> #47, Beauty #60 -> #62, Skin Care #36 -> #39 (ParseShelf); TAGRY Electronics #78 -> #77, Headphones #19 -> #18 on 22 Dec; sprayer Kitchen & Dining #32 -> #35, Utensils #10 -> #11, $9.99 flat. Ricer representative $24.99 -> $27.99 checked 22 Dec, bands $22.07 -> $27.97 checked 22 Dec (#5 both). Camp Snap $69.99 rechecked 23 Dec. Medicube/Nex/KODAK/BEDLORE same TokConnect week 12-18 Dec, no newer window. AMZScout unchanged since 12 Nov 2026; baby shampoo tracker stamp still 8 Dec but score 40/best #42/median $7.68 on re-read - never guessed. RU blocked."
 }
