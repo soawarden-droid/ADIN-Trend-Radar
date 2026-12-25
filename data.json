@@ -1,6 +1,6 @@
 {
- "date": "2026-12-24",
- "label": "Data as of 24 Dec 2026",
+ "date": "2026-12-25",
+ "label": "Data as of 25 Dec 2026",
  "products_tracked": 16,
  "countries_tracked": 30,
  "cities_tracked": 86,
@@ -22,5 +22,5 @@
  "blocked_markets": [
   "RU — sanctions/platform blocked, do not target"
  ],
- "note": "Day 14 snapshot, 24 Dec 2026. 16 products, no new product. Fresh: Laneige ranks rebound 22->23 Dec Personal Care #47 -> #40, Beauty #62 -> #54, Skin Care #39 -> #33 at recorded $24.00 (ParseShelf); NeeDoh restocks 785 -> 363 in consecutive 24h TYPA windows to 23 Dec 21:14 EST; sprayer Kitchen & Dining #35 -> #41, Utensils #11 -> #13, $9.99 flat; TAGRY Electronics #77 flat, Headphones #18 flat, recorded price now $29.99 (was $35.99 at start of 16-23 Dec window). Ricer $27.99 checked 23 Dec flat, bands $27.97 #5 checked 23 Dec flat. Camp Snap $69.99 rechecked 24 Dec. Medicube/Nex/KODAK/BEDLORE same TokConnect week 12-18 Dec, no newer window. AMZScout unchanged since 12 Nov 2026; baby shampoo tracker stamp 10 Dec, score 41/best #42/median $12.70 on re-read. RU blocked."
+ "note": "Day 15 snapshot, 25 Dec 2026. 16 products, no new product. Fresh: Laneige ranks climb again 23->24 Dec Personal Care #40 -> #35, Beauty #54 -> #49, Skin Care #33 -> #29 at recorded $24.00 (ParseShelf); TAGRY Electronics #77 -> #70, Headphones #18 -> #15; NeeDoh restocks 363 -> 444 in consecutive 24h TYPA windows to 24 Dec 21:12 EST; sprayer Kitchen & Dining #41 -> #46, Utensils #13 -> #17, $9.99 flat. Ricer $27.99 checked 24 Dec flat, bands $27.97 #5 checked 24 Dec flat. Camp Snap $69.99 rechecked 25 Dec. Medicube/Nex/KODAK/BEDLORE same TokConnect week 12-18 Dec, no newer window. AMZScout unchanged since 12 Nov 2026; baby shampoo tracker stamp 22 Dec, score 40/best #44/median $12.70 on re-read. RU blocked."
 }
