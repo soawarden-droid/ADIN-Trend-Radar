@@ -1,6 +1,6 @@
 {
- "date": "2026-12-27",
- "label": "Data as of 27 Dec 2026",
+ "date": "2026-12-28",
+ "label": "Data as of 28 Dec 2026",
  "products_tracked": 16,
  "countries_tracked": 30,
  "cities_tracked": 86,
@@ -20,7 +20,7 @@
   "HK"
  ],
  "blocked_markets": [
-  "RU — sanctions/platform blocked, do not target"
+  "RU \u2014 sanctions/platform blocked, do not target"
  ],
- "note": "Day 17 snapshot, 27 Dec 2026. 16 products, no new product. Fresh: sprayer Kitchen & Dining #46 -> #41, Utensils #18 -> #17, $9.99 flat (25->26 Dec ParseShelf); TAGRY Electronics #56 -> #60, Headphones #13 flat; Laneige small slip continues Personal Care #37 -> #39, Beauty #51 -> #52, Skin Care #31 -> #33 at $24.00; NeeDoh restocks 347 -> 350 flat in consecutive 24h TYPA windows to 26 Dec 21:37 EST; bands $27.97 #6 flat checked 26 Dec; ricer $27.99 checked 26 Dec flat; Camp Snap $69.99 rechecked 27 Dec. TokConnect still week 17-23 Dec (estimates, no new week): Nex #5 est. $359K, KODAK #2 est. $504K, BEDLORE #1 furniture est. $442K, Medicube Jelly mask out of skincare top 50. AMZScout unchanged since 12 Nov 2026; baby shampoo tracker stamp 22 Dec, score 31/best #37/median $12.70 flat on re-read. RU blocked."
+ "note": "Day 18 snapshot, 28 Dec 2026. 16 products, no new product. Fresh: Laneige sharp slip Personal Care #39 -> #56, Beauty #52 -> #70, Skin Care #33 -> #45 at $24.00 (26->27 Dec ParseShelf); TAGRY Electronics #60 -> #68, Headphones #13 -> #15; sprayer Kitchen & Dining #41 -> #42, Utensils #17 -> #18, $9.99 flat; NeeDoh restocks 350 -> 435 up in consecutive 24h TYPA windows to 27 Dec 21:37 EST; bands $27.97 #6 -> #7 checked 26 Dec; ricer $27.99 checked 27 Dec flat; Camp Snap $69.99 rechecked 28 Dec. TokConnect still week 17-23 Dec (estimates, no new week): Nex #5 est. $359K, KODAK #2 est. $504K, BEDLORE #1 furniture est. $442K, Medicube Jelly mask out of skincare top 50. AMZScout unchanged since 12 Nov 2026; baby shampoo tracker stamp 22 Dec, score 30/best #36/median $12.70 on re-read. RU blocked."
 }
