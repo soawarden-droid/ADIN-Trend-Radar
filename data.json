@@ -1,6 +1,6 @@
 {
- "date": "2026-12-30",
- "label": "Data as of 30 Dec 2026",
+ "date": "2026-12-31",
+ "label": "Data as of 31 Dec 2026",
  "products_tracked": 16,
  "countries_tracked": 30,
  "cities_tracked": 86,
@@ -20,7 +20,7 @@
   "HK"
  ],
  "blocked_markets": [
-  "RU \u2014 sanctions/platform blocked, do not target"
+  "RU — sanctions/platform blocked, do not target"
  ],
- "note": "Day 20 snapshot, 30 Dec 2026. 16 products, no new product. Fresh: TAGRY recovery continues Electronics #62 -> #56, Headphones #13 -> #10 (28->29 Dec ParseShelf, no price shown today, none guessed); Laneige slip continues Personal Care #70 -> #82, Beauty #86 -> #93, Skin Care #54 -> #58 at $24.00 - do not post, no approved paying link; sprayer Kitchen & Dining #44 -> #42, Utensils #17 -> #15, recorded price $7.64 (was $9.99 earlier in window); NeeDoh restocks 348 -> 465 up in consecutive 24h TYPA windows to 29 Dec 21:18 EST; bands $27.97 #9 flat checked 29 Dec; ricer $27.99 checked 29 Dec flat; Camp Snap $69.99 rechecked 30 Dec. TokConnect still week 17-23 Dec (estimates, no new week): Nex #5 est. $359K, KODAK #2 est. $504K, BEDLORE #1 furniture est. $442K, Medicube Jelly mask out of skincare top 50. AMZScout unchanged since 12 Nov 2026; baby shampoo tracker stamp 22 Dec, score 34/best #34/median $12.69 on re-read. RU blocked."
+ "note": "Day 21 snapshot, 31 Dec 2026. 16 products, no new product. Fresh: TAGRY recovery continues Electronics #56 -> #45, Headphones #10 -> #8 (29->30 Dec ParseShelf, recorded price $25.99); Laneige slip continues Personal Care #82 -> #90, Skin Care #58 -> #63 at $24.00, no 30 Dec Beauty entry in ParseShelf record - do not post, no approved paying link; sprayer Kitchen & Dining #42 -> #34, Utensils #15 -> #14, recorded price $7.64; NeeDoh restocks 465 -> 495 up in consecutive 24h TYPA windows to 30 Dec 21:19 EST; bands $27.97 #9 -> #8 checked 30 Dec; ricer $27.99 checked 30 Dec flat; Camp Snap $69.99 rechecked 31 Dec. TokConnect still week 17-23 Dec (estimates, no new week): Nex #5 est. $359K, KODAK #2 est. $504K, BEDLORE #1 furniture est. $442K, Medicube Jelly mask out of skincare top 50. AMZScout unchanged since 12 Nov 2026; baby shampoo tracker stamp 22 Dec, score 36/best #34/median $7.68 on re-read. RU blocked."
 }
